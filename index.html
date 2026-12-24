@@ -1,39 +1,45 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b5a8c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Med II Calc">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Medicine II CMC Vellore – Clinical Calculators</title>
 <style>
 :root{--bg:#f3f6fa;--card:#fff;--tx:#18212d;--mu:#5a6576;--ac:#0b5a8c;--ac2:#e6f0f8;--bd:#d6dde7;--hi:#fff3c4}
 @media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--tx:#e5eaf0;--mu:#9aa6b6;--ac:#5aaee8;--ac2:#1d3044;--bd:#2c3846;--hi:#4a3f14}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;-webkit-text-size-adjust:100%}
-header{background:#0b5a8c;color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}header h1{margin:0;font-size:1.1rem}header p{margin:3px 0 0;font-size:.82rem;opacity:.92}
-.wrap{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 70px)}
-nav{background:var(--card);border-right:1px solid var(--bd);padding:10px;overflow:auto;max-height:calc(100vh - 70px);position:sticky;top:0}
-nav input{width:100%;padding:9px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font-size:16px}
-nav h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);margin:14px 6px 4px}
-nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:7px 9px;border-radius:7px;cursor:pointer;font-size:.88rem}
-nav button:hover,nav button.on{background:var(--ac2);color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-main{padding:18px;max-width:960px;width:100%}#app{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px}
-h2{margin:0 0 6px;font-size:1.15rem;color:var(--ac)}.purpose{margin:0 0 12px;background:var(--ac2);padding:10px 12px;border-radius:8px;font-size:.92rem}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;font-size:15px;-webkit-text-size-adjust:100%}
+a{color:var(--ac)}
+header{background:#0b5a8c;color:#fff;padding:14px 24px;padding-top:max(14px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}header h1{margin:0;font-size:1.25rem}header p{margin:0;font-size:.86rem;opacity:.92}
+.tog{display:none}
+.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);height:calc(100vh - 56px)}
+nav{background:var(--card);border-right:1px solid var(--bd);padding:12px;overflow-y:auto}
+nav input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font-size:16px}
+nav h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:16px 6px 4px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:7px 10px;border-radius:7px;cursor:pointer;font-size:.9rem}
+nav button:hover,nav button.on{background:var(--ac2);color:var(--ac)}nav button.on{font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{overflow-y:auto;padding:22px 28px}#app{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:22px 24px;max-width:1300px}
+h2{margin:0 0 8px;font-size:1.3rem;color:var(--ac)}.purpose{margin:0 0 16px;background:var(--ac2);padding:11px 14px;border-radius:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
 .fld{display:block;margin:10px 0}.lb{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}.lb em,.chk em{font-weight:400;color:var(--mu);font-style:normal}
 select,input[type=number]{width:100%;max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font-size:16px}
 .help{display:block;color:var(--mu);font-size:.78rem;margin-top:3px}
-.chk{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:7px;font-size:.9rem;cursor:pointer}.chk:hover{background:var(--ac2)}.chk input{margin-top:4px;transform:scale(1.2);flex:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:7px;cursor:pointer}.chk:hover{background:var(--ac2)}.chk input{margin-top:4px;transform:scale(1.2);flex:none}
 fieldset{border:1px solid var(--bd);border-radius:8px;margin:14px 0;padding:6px 12px}legend{font-weight:700;color:var(--ac);font-size:.9rem;padding:0 4px}
-.btn{margin-top:8px;padding:9px 18px;border:1px solid var(--ac);color:var(--ac);background:none;border-radius:7px;cursor:pointer;font-size:.95rem}
-.res{margin-top:16px;padding:14px;border-radius:9px;background:var(--ac2);border-left:5px solid var(--ac);position:sticky;bottom:0}.score{font-size:1.5rem;font-weight:700;color:var(--ac)}.cat{font-weight:700;margin:2px 0 6px}
-.detail{font-size:.86rem}.muted{color:var(--mu)}.ref{font-size:.78rem;color:var(--mu);margin-top:12px}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.84rem;margin-top:8px;background:var(--card)}th,td{border:1px solid var(--bd);padding:6px;text-align:left;vertical-align:top}th{background:var(--ac2)}tr.hi td,td.hi{background:var(--hi);font-weight:600}
-.foot{font-size:.76rem;color:var(--mu);margin-top:10px}.tog{display:none}
-@media(max-width:760px){.wrap{display:block}.tog{display:block;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--bd);background:var(--card);color:var(--ac);font-weight:700;font-size:1rem;text-align:left;cursor:pointer;position:sticky;top:0;z-index:2}
-nav{display:none;position:static;max-height:none;border-right:0}body.menu-open nav{display:block}body.menu-open main{display:none}nav button{padding:12px 10px;font-size:.96rem;border-bottom:1px solid var(--bd);border-radius:0}
-main{padding:8px}#app{padding:12px;border-radius:10px}.res{position:static}}
-@media print{nav,.tog,header p,.btn{display:none}.wrap{display:block}}
+.acts{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.btn{padding:9px 18px;border:1px solid var(--ac);color:var(--ac);background:none;border-radius:7px;cursor:pointer;font-size:.92rem}.btn:hover{background:var(--ac2)}
+.res{position:sticky;top:0;padding:16px 18px;border-radius:10px;background:var(--ac2);border-left:5px solid var(--ac)}
+.rh{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);font-weight:700}.score{font-size:1.8rem;font-weight:700;color:var(--ac);overflow-wrap:anywhere}.cat{font-weight:700;margin:2px 0 8px}
+.detail{font-size:.87rem}.muted{color:var(--mu)}.ref{font-size:.8rem;color:var(--mu);margin-top:16px;border-top:1px solid var(--bd);padding-top:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.86rem;margin:8px 0;background:var(--card)}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--ac2)}tr.hi td,td.hi{background:var(--hi);font-weight:600}
+.foot{font-size:.78rem;color:var(--mu);margin:12px 0 0;max-width:1300px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.res{position:static}}
+@media(max-width:760px){header{padding:12px 16px}header h1{font-size:1.08rem}
+.tog{display:block;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--bd);background:var(--card);color:var(--ac);font-weight:700;font-size:1rem;text-align:left;cursor:pointer;position:sticky;top:0;z-index:2}
+.wrap{display:block;height:auto}nav{display:none;border-right:0}body.menu-open nav{display:block}body.menu-open main{display:none}
+nav button{padding:12px 10px;font-size:.96rem;border-bottom:1px solid var(--bd);border-radius:0}main{overflow:visible;padding:8px}#app{padding:13px;border-radius:10px}.score{font-size:1.5rem}}
+@media print{header p,nav,.tog,.acts,.foot{display:none!important}.wrap{display:block;height:auto}main{overflow:visible;padding:0}#app{border:0}.grid{grid-template-columns:1fr 1fr}.res{position:static}}
 </style></head><body>
 <header><h1>Department of Medicine II, Christian Medical College, Vellore</h1><p>Clinical Calculators – risk scores, prognosis and staging · works offline</p></header>
 <button id="tog" type="button" class="tog" aria-expanded="false" aria-controls="nav">☰ All calculators</button>
 <div class="wrap"><nav id="nav" aria-label="Calculators"><input id="q" type="search" placeholder="Search calculators…" aria-label="Search calculators"><div id="menu"></div></nav>
-<main><div id="app"></div><p class="foot">For use by qualified clinicians as decision support and for teaching. Not a certified medical device; interpret with clinical judgement and the original publications. No patient data is stored or transmitted.</p></main></div>
+<main id="main"><div id="app"></div><p class="foot">For use by qualified clinicians as decision support and for teaching. Not a certified medical device; interpret with clinical judgement and the original publications. No patient data is stored or transmitted.</p></main></div>
 <script>
 'use strict';
 const r1=x=>(Math.round(x*10)/10).toFixed(1);
@@ -44,7 +50,10 @@ const chk=(id,l,p=1,help)=>({t:'chk',id,l,p,help});
 const num=(id,l,unit,min,max,help)=>({t:'num',id,l,unit,min,max,help});
 const sum=(v,ids)=>ids.reduce((a,k)=>a+(+v[k]||0),0);
 function band(x,rules){for(const [f,p] of rules){if(f(x))return p}return 0}
+const pct=p=>p<0.1?p.toFixed(2)+'%':r1(p)+'%';
 const C=[];const add=o=>C.push(o);
+
+/* ===================== PERIOPERATIVE ===================== */
 add({id:'rcri',cat:'Perioperative',name:'RCRI – Revised Cardiac Risk Index (Lee Index)',
 purpose:'Estimates the risk of a major cardiac event after <b>non-cardiac surgery</b> in adults aged ≥45 years (or 18–44 with significant cardiovascular disease).',
 fields:[chk('hr','<b>High-risk surgery</b>: intraperitoneal (e.g., laparotomy, bowel resection), intrathoracic (e.g., lobectomy, oesophagectomy) or suprainguinal vascular (e.g., open aortic aneurysm repair, aorto-bifemoral bypass)'),
@@ -60,18 +69,51 @@ text:`<b>30-day risk of death, myocardial infarction or cardiac arrest: ${d}%</b
 detail:`<b>What the "30-day event" means:</b> any of (1) death from any cause, (2) myocardial infarction (clinical or troponin-defined), or (3) cardiac arrest, occurring within 30 days after surgery.<br><b>Interpretation:</b> RCRI ≥1, age ≥65, or age 45–64 with significant cardiovascular disease → the 2017 Canadian guideline suggests pre-operative BNP/NT-proBNP (brain natriuretic peptide) measurement and post-operative troponin surveillance for 48–72 h. RCRI does not mandate stress testing; functional capacity (ability to climb 2 flights of stairs, ≥4 METs – metabolic equivalents) and the clinical question decide further testing. RCRI underestimates risk in vascular surgery.`,
 table:{head:['RCRI','30-day death/MI/arrest (Duceppe 2017)','Major cardiac complication (Lee 1999)'],rows:[['0','3.9%','0.4%'],['1','6.0%','0.9%'],['2','10.1%','6.6%'],['≥3','15.0%','11.0%']],hi:k}}},
 ref:'Lee TH et al. Circulation 1999;100:1043. Duceppe E et al. Can J Cardiol 2017;33:17.'});
-add({id:'gupta',cat:'Perioperative',name:'Gupta MICA – Myocardial Infarction or Cardiac Arrest risk',
-purpose:'Estimates the probability of peri-operative <b>myocardial infarction or cardiac arrest (MICA)</b> during surgery or within 30 days after surgery. Derived from the American College of Surgeons National Surgical Quality Improvement Program (ACS-NSQIP) database (>200,000 patients).',
+
+const ASA_L='ASA (American Society of Anesthesiologists) physical status class';
+const FS_L='Functional status (in the 30 days before surgery)';
+add({id:'gupta',cat:'Perioperative',name:'Gupta MICA – Myocardial Infarction or Cardiac Arrest risk (ACS NSQIP-derived)',
+purpose:'Estimates the probability of peri-operative <b>myocardial infarction or cardiac arrest (MICA)</b> during surgery or within 30 days after surgery. Derived from the American College of Surgeons National Surgical Quality Improvement Program (ACS NSQIP) database (>200,000 patients).',
 fields:[num('age','Age','years',18,110),
-sel('fs','Functional status',[['Independent',0],['Partially dependent (needs some help with activities of daily living)',0.65],['Totally dependent',1.03]]),
-sel('asa','ASA (American Society of Anesthesiologists) physical status class',[['ASA 1 – normal healthy patient',-5.17],['ASA 2 – mild systemic disease',-3.29],['ASA 3 – severe systemic disease',-1.92],['ASA 4 – severe systemic disease, constant threat to life',-0.95],['ASA 5 – moribund, not expected to survive without surgery',0]]),
+sel('fs',FS_L,[['Independent',0],['Partially dependent (needs some help with activities of daily living)',0.65],['Totally dependent',1.03]]),
+sel('asa',ASA_L,[['ASA 1 – normal healthy patient',-5.17],['ASA 2 – mild systemic disease',-3.29],['ASA 3 – severe systemic disease',-1.92],['ASA 4 – severe systemic disease, constant threat to life',-0.95],['ASA 5 – moribund, not expected to survive without surgery',0]]),
 sel('cr','Pre-operative creatinine',[['≤ 1.5 mg/dL (≤ 133 µmol/L)',0],['> 1.5 mg/dL (> 133 µmol/L)',0.61],['Unknown',-0.10]]),
 sel('proc','Type of procedure',[['Hernia (ventral, inguinal, femoral)',0],['Anorectal',-0.16],['Aortic',1.60],['Bariatric',-0.25],['Brain',1.40],['Breast',-1.61],['Cardiac',1.01],['ENT (ear, nose, throat) – except thyroid/parathyroid',0.71],['Foregut (oesophagus, stomach) or hepatopancreatobiliary',1.39],['Gallbladder, appendix, adrenal or spleen',0.59],['Intestinal',1.14],['Neck (thyroid/parathyroid)',0.18],['Obstetric/gynaecological',0.76],['Orthopaedic and non-vascular extremity',0.80],['Other abdominal',1.13],['Peripheral vascular',0.86],['Skin',0.54],['Spine',0.21],['Thoracic (non-oesophageal)',0.40],['Vein',-1.09],['Urology',-0.26]])],
-calc(v){const a=+v.age;if(!(a>=18&&a<=110))return null;const x=-5.25+0.02*a+(+v.fs)+(+v.asa)+(+v.cr)+(+v.proc);const p=100*logistic(x);
-return{score:`${p<0.1?p.toFixed(2):r1(p)}%`,cat:p<1?'Low risk (< 1%)':'Elevated risk (≥ 1%)',
+calc(v){const a=+v.age;if(v.age===''||!(a>=18&&a<=110))return null;const x=-5.25+0.02*a+(+v.fs)+(+v.asa)+(+v.cr)+(+v.proc);const p=100*logistic(x);
+return{score:pct(p),cat:p<1?'Low risk (< 1%)':'Elevated risk (≥ 1%)',
 text:`Predicted probability of intra-operative or 30-day post-operative myocardial infarction or cardiac arrest: <b>${p.toFixed(2)}%</b>.`,
 detail:`<b>Interpretation:</b> The 2014 ACC/AHA (American College of Cardiology/American Heart Association) peri-operative guideline uses a combined clinical/surgical risk of <b>≥1% for MACE</b> (major adverse cardiac events) to define "elevated risk", prompting assessment of functional capacity and, only if it would change management, further testing. Logit = −5.25 + 0.02×age + functional status + ASA + creatinine + procedure coefficients.`}},
-ref:'Gupta PK et al. Circulation 2011;124:381–387. Coefficients cross-checked against published reproductions (MDApp).'});
+ref:'Gupta PK et al. Circulation 2011;124:381–387. Coefficients cross-checked against published reproductions.'});
+
+const PROCS=[['Hernia (ventral, inguinal, femoral)',0,0],['Anorectal',-1.3530,-0.8470],['Aortic',1.0781,0.7178],['Bariatric',-1.0112,-0.6282],['Brain',0.7336,0.6841],['Breast',-2.6462,-2.3318],['Cardiac',0.2744,0.1382],['ENT (ear, nose, throat) – except thyroid/parathyroid',0.1060,-0.3665],['Foregut (oesophagus, stomach) or hepatopancreatobiliary',0.9694,1.0660],['Gallbladder, appendix, adrenal or spleen',-0.5668,-0.3951],['Intestinal',0.5737,0.6169],['Neck (thyroid/parathyroid)',-0.5271,-0.0872],['Obstetric/gynaecological',-1.2431,-0.4101],['Orthopaedic and non-vascular extremity',-0.8577,-0.5415],['Other abdominal',0.2416,0.4021],['Peripheral vascular (non-aortic, non-vein)',-0.2389,-0.4519],['Skin',-0.3206,-0.5075],['Spine',-0.5220,-0.5672],['Thoracic (non-oesophageal, non-cardiac)',0.6715,0.8901],['Vein',-2.0080,-1.4760],['Urology',0.3093,0.1076]];
+add({id:'guptaprf',cat:'Perioperative',name:'Gupta PRF – Postoperative Respiratory Failure risk (ACS NSQIP-derived)',
+purpose:'Estimates the risk of <b>postoperative respiratory failure (PRF)</b>: mechanical ventilation for <b>more than 48 hours</b> after surgery, or <b>unplanned intubation/reintubation within 30 days</b>. Derived from ACS NSQIP (American College of Surgeons National Surgical Quality Improvement Program) 2007 data (211,410 patients), validated on 2008 data (257,385 patients); c-statistic 0.894 / 0.897.',
+fields:[sel('fs',FS_L,[['Independent',0],['Partially dependent',0.7678],['Totally dependent',1.4046]]),
+sel('asa',ASA_L,[['ASA 1 – normal healthy patient',-3.5265],['ASA 2 – mild systemic disease',-2.0008],['ASA 3 – severe systemic disease',-0.6201],['ASA 4 – severe systemic disease, constant threat to life',0.2441],['ASA 5 – moribund, not expected to survive without surgery',0]]),
+sel('sep','Pre-operative sepsis status',[['None',-0.7840],['SIRS (systemic inflammatory response syndrome)',0],['Sepsis',0.2752],['Septic shock',0.9035]]),
+sel('em','Emergency case',[['No',-0.5739],['Yes',0]]),
+sel('proc','Type of procedure',PROCS.map(p=>[p[0],p[1]]))],
+calc(v){const x=-1.7397+(+v.fs)+(+v.asa)+(+v.sep)+(+v.em)+(+v.proc);const p=100*logistic(x);
+return{score:pct(p),cat:p>3.1?'Above the cohort average (3.1%)':'At or below the cohort average (3.1%)',
+text:`Predicted risk of postoperative respiratory failure: <b>${p.toFixed(2)}%</b> (logit = −1.7397 + selected coefficients = ${x.toFixed(3)}).<br>In the derivation cohort, 3.1% developed PRF; 30-day mortality was 25.6% with PRF versus 0.98% without.`,
+detail:'<b>Interpretation:</b> The model gives a probability; the original study did not define risk categories, so the estimate is compared with the 3.1% cohort average. For higher-risk patients: optimise modifiable factors (treat sepsis, consider less invasive/shorter procedures or regional anaesthesia), plan an HDU/ICU bed and respiratory monitoring, and include the estimate in consent discussions. A high predicted risk should not by itself be used to deny a necessary operation.'}},
+ref:'Gupta H, Gupta PK, Fang X et al. Chest 2011;140:1207–1215. Coefficients cross-checked against two independent published reproductions of the paper\'s Table 4.'});
+
+add({id:'guptapn',cat:'Perioperative',name:'Gupta – Postoperative Pneumonia risk (ACS NSQIP-derived)',
+purpose:'Estimates the risk of <b>postoperative pneumonia</b> (hospital-acquired or ventilator-associated) within 30 days after surgery. Derived from ACS NSQIP 2007 data (211,410 patients), validated on 2008 data (257,385 patients); c-statistic 0.860 / 0.855.',
+fields:[num('age','Age','years',18,110),
+sel('copd','COPD (chronic obstructive pulmonary disease) causing functional disability or hospitalisation, or FEV₁ (forced expiratory volume in 1 s) < 75% predicted',[['No',-0.4553],['Yes',0]]),
+sel('fs',FS_L,[['Independent',0],['Partially dependent',0.7653],['Totally dependent',0.9400]]),
+sel('asa',ASA_L,[['ASA 1 – normal healthy patient',-3.0225],['ASA 2 – mild systemic disease',-1.6057],['ASA 3 – severe systemic disease',-0.4915],['ASA 4 – severe systemic disease, constant threat to life',0.0123],['ASA 5 – moribund, not expected to survive without surgery',0]]),
+sel('sep','Pre-operative sepsis status',[['None',-0.7641],['SIRS (systemic inflammatory response syndrome)',0],['Sepsis',-0.0842],['Septic shock',0.1048]]),
+sel('smk','Smoked within the last year',[['No',-0.4306],['Yes',0]]),
+sel('proc','Type of procedure',PROCS.map(p=>[p[0],p[2]]))],
+calc(v){const a=+v.age;if(v.age===''||!(a>=18&&a<=110))return null;const x=-2.8977+0.0144*a+(+v.copd)+(+v.fs)+(+v.asa)+(+v.sep)+(+v.smk)+(+v.proc);const p=100*logistic(x);
+return{score:pct(p),cat:p>1.8?'Above the cohort average (1.8%)':'At or below the cohort average (1.8%)',
+text:`Predicted risk of postoperative pneumonia: <b>${p.toFixed(2)}%</b> (logit = −2.8977 + 0.0144×age + selected coefficients = ${x.toFixed(3)}).<br>In the derivation cohort, 1.8% developed pneumonia; 30-day mortality was 17.0% with pneumonia versus 1.5% without.`,
+detail:'<b>Interpretation:</b> The original study did not define low/high cut-offs, so the estimate is compared with the 1.8% cohort average. For higher-risk patients consider smoking cessation, COPD optimisation, incentive spirometry/chest physiotherapy, early mobilisation, good analgesia, head-of-bed elevation, oral care, shorter procedures where possible, and closer post-operative monitoring.'}},
+ref:'Gupta H, Gupta PK, Schuller D et al. Mayo Clin Proc 2013;88:1241–1249. Coefficients cross-checked against two independent published reproductions.'});
+
 add({id:'ariscat',cat:'Perioperative',name:'ARISCAT – Postoperative Pulmonary Complication risk',
 purpose:'ARISCAT (<b>A</b>ssess <b>R</b>espiratory R<b>is</b>k in Surgical Patients in <b>Cat</b>alonia) predicts the risk of <b>post-operative pulmonary complications</b> (respiratory infection, respiratory failure, bronchospasm, atelectasis, pleural effusion, pneumothorax or aspiration pneumonitis) during the hospital stay after surgery under general, neuraxial or regional anaesthesia.',
 fields:[sel('age','Age',[['≤ 50 years',0],['51–80 years',3],['> 80 years',16]]),
@@ -87,6 +129,7 @@ text:`<b>Risk of post-operative pulmonary complication: ${rk}</b> (derivation-co
 detail:'<b>Interpretation:</b> ARISCAT reports risk by class rather than by individual score – every score within a class carries the same published risk. Intermediate- and high-risk patients benefit from lung-protective ventilation, early mobilisation, incentive spirometry, adequate analgesia and consideration of less invasive or shorter procedures.',
 table:{head:['Score','Risk class','PPC rate – derivation (Canet 2010)','PPC rate – validation (Mazo 2014)'],rows:[['< 26','Low','1.6%','0.87%'],['26–44','Intermediate','13.3%','7.82%'],['≥ 45','High','42.1%','38.01%']],hi:k}}},
 ref:'Canet J et al. Anesthesiology 2010;113:1338. Mazo V et al. Anesthesiology 2014;121:219.'});
+
 add({id:'stopbang',cat:'Perioperative',name:'STOP-BANG – Obstructive Sleep Apnoea screening',
 purpose:'Screens adults for <b>obstructive sleep apnoea (OSA)</b>, commonly before surgery, because undiagnosed OSA increases peri-operative airway, respiratory and cardiovascular complications.',
 fields:[chk('s','<b>S</b>noring – loud (louder than talking or heard through closed doors)'),chk('t','<b>T</b>iredness – often tired, fatigued or sleepy during the daytime'),chk('o','<b>O</b>bserved – someone has observed you stop breathing, choke or gasp during sleep'),chk('p','<b>P</b>ressure – high blood pressure (treated or untreated)'),chk('b','<b>B</b>MI (body mass index) > 35 kg/m²'),chk('a','<b>A</b>ge > 50 years'),chk('n','<b>N</b>eck circumference > 40 cm (measured around the neck at the level of the thyroid cartilage / Adam\'s apple)'),chk('g','<b>G</b>ender – male')],
@@ -96,9 +139,18 @@ return{score:`${s} / 8`,cat:['Low risk of moderate–severe OSA','Intermediate r
 text:k===2&&s<5?'High risk because ≥2 STOP items are positive together with male sex, BMI >35 or neck circumference >40 cm.':'',
 detail:'<b>Interpretation:</b> 0–2 low risk; 3–4 intermediate risk; 5–8 high risk. A score of 3–4 is also high risk when ≥2 of the four STOP items are positive plus male sex, BMI >35 kg/m² or neck circumference >40 cm. High-risk patients should be considered to have OSA peri-operatively (minimise opioids and sedatives, post-operative monitoring, continue CPAP – continuous positive airway pressure – if already used) and referred for polysomnography where appropriate. STOP-BANG is a screening test, not a diagnosis.'}},
 ref:'Chung F et al. Anesthesiology 2008;108:812; Chest 2016;149:631.'});
+
+add({id:'nsqip',cat:'Perioperative',name:'ACS NSQIP Surgical Risk Calculator – official online link',
+purpose:'The official ACS NSQIP (American College of Surgeons National Surgical Quality Improvement Program) Surgical Risk Calculator predicts the 30-day risk of up to 18 complications and length of stay from the CPT (Current Procedural Terminology) procedure code and 20 patient factors. Its models are proprietary and ACS does not permit the calculator to be reproduced, embedded or automated in other tools, so it is <b>not built into this app</b>. Open it online (internet required):',
+rows:[['Official calculator','<a href="https://riskcalculator.facs.org/" target="_blank" rel="noopener">riskcalculator.facs.org</a> (opens in a new window)'],['Offline alternatives in this app','Gupta MICA (cardiac events), Gupta PRF (respiratory failure) and Gupta postoperative pneumonia – published models derived from ACS NSQIP data']],
+ref:'American College of Surgeons NSQIP Surgical Risk Calculator (riskcalculator.facs.org) – see permitted-use statement on the site.'});
+
+/* ===================== RENAL ===================== */
 add({id:'egfr',cat:'Renal',name:'eGFR (CKD-EPI 2021) · Cockcroft-Gault · KDIGO staging',custom:'renal',
 purpose:'Estimated glomerular filtration rate (<b>eGFR</b>) by the race-free <b>CKD-EPI</b> (Chronic Kidney Disease Epidemiology Collaboration) 2021 creatinine equation; creatinine clearance by <b>Cockcroft-Gault</b> (used for drug dosing); and <b>KDIGO</b> (Kidney Disease: Improving Global Outcomes) G/A category and risk of CKD progression.',
 ref:'Inker LA et al. NEJM 2021;385:1737. Cockcroft DW, Gault MH. Nephron 1976;16:31. KDIGO 2024 CKD guideline.'});
+
+/* ===================== SEPSIS & CRITICAL CARE ===================== */
 add({id:'qsofa',cat:'Sepsis & Critical care',name:'qSOFA – quick Sequential Organ Failure Assessment',
 purpose:'Bedside prompt (outside the ICU – intensive care unit) to identify adults with suspected infection who are likely to have poor outcomes.',
 fields:[chk('rr','Respiratory rate ≥ 22 /min'),chk('m','Altered mentation (GCS – Glasgow Coma Scale – < 15)'),chk('sbp','Systolic blood pressure ≤ 100 mmHg')],
@@ -106,6 +158,7 @@ calc(v){const s=sum(v,['rr','m','sbp']);return{score:`${s} / 3`,cat:s>=2?'Positi
 text:s>=2?'Positive qSOFA: associated with a 3- to 14-fold higher in-hospital mortality among patients with suspected infection.':'Negative qSOFA does not exclude sepsis.',
 detail:'<b>Interpretation:</b> qSOFA ≥2 should prompt assessment for organ dysfunction (full SOFA), escalation of care and consideration of ICU. The Surviving Sepsis Campaign 2021 recommends <i>against</i> using qSOFA alone as a screening tool compared with SIRS (systemic inflammatory response syndrome), NEWS or MEWS (Modified Early Warning Score), because of low sensitivity.'}},
 ref:'Seymour CW et al. JAMA 2016;315:762. Evans L et al. Surviving Sepsis Campaign 2021.'});
+
 const sofaTable=s=>s<=1?'0–1: ICU mortality ≈ <10%':s<=6?'2–6: ICU mortality ≈ <10%':s<=9?'7–9: ICU mortality ≈ 15–20%':s<=12?'10–12: ICU mortality ≈ 40–50%':s<=14?'13–14: ICU mortality ≈ 50–60%':'≥15: ICU mortality ≈ >80%';
 add({id:'sofa',cat:'Sepsis & Critical care',name:'SOFA – Sequential Organ Failure Assessment (original, 1996)',
 purpose:'Quantifies organ dysfunction across six systems using the <b>worst value in each 24 h period</b>. Sepsis-3 defines sepsis as suspected infection with an acute rise in SOFA ≥2 points.',
@@ -119,6 +172,7 @@ calc(v){const s=sum(v,['resp','plt','bil','cv','cns','ren']);return{score:`${s} 
 text:'Approximate ICU mortality for the <i>initial</i> SOFA score (Ferreira 2001).',
 detail:'<b>Interpretation:</b> An acute increase of ≥2 points from baseline (assume baseline 0 if no known pre-existing organ dysfunction) in a patient with infection defines sepsis and corresponds to ≈10% in-hospital mortality in general ward patients. Trends over the first 48–96 h are more informative than a single value: a rising score predicts mortality ≥50% regardless of the initial value.'}},
 ref:'Vincent JL et al. Intensive Care Med 1996;22:707. Ferreira FL et al. JAMA 2001;286:1754. Singer M et al. JAMA 2016;315:801.'});
+
 add({id:'sofa2',cat:'Sepsis & Critical care',name:'SOFA-2 – Sequential Organ Failure Assessment 2 (2025)',
 purpose:'Updated SOFA developed in 3.3 million ICU patients. Same six organ systems (0–24) with revised thresholds, delirium treatment in the brain domain, contemporary vasopressor and mechanical organ support, and kidney replacement therapy. Use the worst value in each 24 h period.',
 fields:[sel('br','Brain – GCS (Glasgow Coma Scale)',[['15 (or thumbs-up/fist/peace sign if sedated or intubated)',0],['13–14 (or localising to pain) OR receiving drugs for delirium',1],['9–12 (or withdrawal to pain)',2],['6–8 (or flexion to pain)',3],['3–5 (or extension / no response to pain, generalised myoclonus)',4]]),
@@ -130,7 +184,8 @@ sel('he','Haemostasis – platelets (×10³/µL)',[['> 150',0],['≤ 150',1],['�
 calc(v){const s=sum(v,['br','re','cv','li','ki','he']);return{score:`${s} / 24`,cat:s>=2?'Organ dysfunction present':'No/minimal organ dysfunction',
 text:'Higher SOFA-2 scores reflect more severe organ dysfunction and higher ICU mortality.',
 detail:'<b>Interpretation:</b> SOFA-2 describes severity and change in organ dysfunction; it is <i>not</i> an individual mortality calculator and has not yet been incorporated into sepsis guidelines – the original SOFA remains the Sepsis-3 reference. Compare daily scores; a rise of ≥2 indicates new acute organ dysfunction. Item definitions follow the published SOFA-2 table (JAMA 2025).'}},
-ref:'Ranzani OT et al. JAMA 2025;334:2090–2103. doi:10.1001/jama.2025.20516. Item thresholds cross-checked against MDCalc SOFA-2 page.'});
+ref:'Ranzani OT et al. JAMA 2025;334:2090–2103. doi:10.1001/jama.2025.20516.'});
+
 add({id:'news2',cat:'Sepsis & Critical care',name:'NEWS2 – National Early Warning Score 2',
 purpose:'Detects clinical deterioration in adult inpatients (not pregnant women or children) and sets the urgency of clinical response.',
 fields:[sel('rr','Respiratory rate (/min)',[['12–20',0],['9–11',1],['21–24',2],['≤ 8',3],['≥ 25',3]]),
@@ -149,27 +204,28 @@ const act=s>=7?'Emergency assessment by a team with critical-care competencies; 
 return{score:String(s),cat,text:`SpO₂ points: ${ps}. <b>Response:</b> ${act}`,
 detail:'<b>Interpretation (Royal College of Physicians 2017):</b> aggregate 0 – minimum 12-hourly; 1–4 – low; a score of 3 in any single parameter – low–medium (urgent ward review); 5–6 – medium (urgent response); ≥7 – high (emergency response). Use Scale 2 only for patients with confirmed hypercapnic respiratory failure, as decided by a clinician.'}},
 ref:'Royal College of Physicians. National Early Warning Score (NEWS) 2, 2017.'});
+
 function apachePts(v){
-const T=+v.temp,M=+v.map,H=+v.hr,R=+v.rr,ph=+v.ph,na=+v.na,k=+v.k,cr=+v.cr,hct=+v.hct,w=+v.wbc,g=+v.gcs,a=+v.age;
-const req=['age','temp','map','hr','rr','ph','na','k','cr','hct','wbc','gcs'];if(req.some(x=>v[x]===''||v[x]===undefined))return null;
-const chkR=[[T,25,45],[M,10,250],[H,10,300],[R,0,100],[ph,6.5,8],[na,90,210],[k,1,10],[cr,0.1,25],[hct,5,80],[w,0,300],[g,3,15],[a,16,110]];
-if(chkR.some(([x,lo,hi])=>!(x>=lo&&x<=hi)))return null;
-const p={};
-p.temp=band(T,[[x=>x>=41,4],[x=>x>=39,3],[x=>x>=38.5,1],[x=>x>=36,0],[x=>x>=34,1],[x=>x>=32,2],[x=>x>=30,3],[()=>true,4]]);
-p.map=band(M,[[x=>x>=160,4],[x=>x>=130,3],[x=>x>=110,2],[x=>x>=70,0],[x=>x>=50,2],[()=>true,4]]);
-p.hr=band(H,[[x=>x>=180,4],[x=>x>=140,3],[x=>x>=110,2],[x=>x>=70,0],[x=>x>=55,2],[x=>x>=40,3],[()=>true,4]]);
-p.rr=band(R,[[x=>x>=50,4],[x=>x>=35,3],[x=>x>=25,1],[x=>x>=12,0],[x=>x>=10,1],[x=>x>=6,2],[()=>true,4]]);
-if(+v.fio2>=0.5){const aa=+v.aa;if(v.aa===''||!(aa>=0&&aa<=800))return null;p.oxy=band(aa,[[x=>x>=500,4],[x=>x>=350,3],[x=>x>=200,2],[()=>true,0]])}
-else{const po=+v.pao2;if(v.pao2===''||!(po>=20&&po<=600))return null;p.oxy=band(po,[[x=>x>70,0],[x=>x>=61,1],[x=>x>=55,3],[()=>true,4]])}
-p.ph=band(ph,[[x=>x>=7.7,4],[x=>x>=7.6,3],[x=>x>=7.5,1],[x=>x>=7.33,0],[x=>x>=7.25,2],[x=>x>=7.15,3],[()=>true,4]]);
-p.na=band(na,[[x=>x>=180,4],[x=>x>=160,3],[x=>x>=155,2],[x=>x>=150,1],[x=>x>=130,0],[x=>x>=120,2],[x=>x>=111,3],[()=>true,4]]);
-p.k=band(k,[[x=>x>=7,4],[x=>x>=6,3],[x=>x>=5.5,1],[x=>x>=3.5,0],[x=>x>=3,1],[x=>x>=2.5,2],[()=>true,4]]);
-p.cr=band(cr,[[x=>x>=3.5,4],[x=>x>=2,3],[x=>x>=1.5,2],[x=>x>=0.6,0],[()=>true,2]])*(+v.arf?2:1);
-p.hct=band(hct,[[x=>x>=60,4],[x=>x>=50,2],[x=>x>=46,1],[x=>x>=30,0],[x=>x>=20,2],[()=>true,4]]);
-p.wbc=band(w,[[x=>x>=40,4],[x=>x>=20,2],[x=>x>=15,1],[x=>x>=3,0],[x=>x>=1,2],[()=>true,4]]);
-p.gcs=15-Math.round(g);
-p.age=band(a,[[x=>x<=44,0],[x=>x<=54,2],[x=>x<=64,3],[x=>x<=74,5],[()=>true,6]]);
-p.chr=+v.chr;return p}
+ const req=['age','temp','map','hr','rr','ph','na','k','cr','hct','wbc','gcs'];if(req.some(x=>v[x]===''||v[x]===undefined))return null;
+ const T=+v.temp,M=+v.map,H=+v.hr,R=+v.rr,ph=+v.ph,na=+v.na,k=+v.k,cr=+v.cr,hct=+v.hct,w=+v.wbc,g=+v.gcs,a=+v.age;
+ const chkR=[[T,25,45],[M,10,250],[H,10,300],[R,0,100],[ph,6.5,8],[na,90,210],[k,1,10],[cr,0.1,25],[hct,5,80],[w,0,300],[g,3,15],[a,16,110]];
+ if(chkR.some(([x,lo,hi])=>!(x>=lo&&x<=hi)))return null;
+ const p={};
+ p.temp=band(T,[[x=>x>=41,4],[x=>x>=39,3],[x=>x>=38.5,1],[x=>x>=36,0],[x=>x>=34,1],[x=>x>=32,2],[x=>x>=30,3],[()=>true,4]]);
+ p.map=band(M,[[x=>x>=160,4],[x=>x>=130,3],[x=>x>=110,2],[x=>x>=70,0],[x=>x>=50,2],[()=>true,4]]);
+ p.hr=band(H,[[x=>x>=180,4],[x=>x>=140,3],[x=>x>=110,2],[x=>x>=70,0],[x=>x>=55,2],[x=>x>=40,3],[()=>true,4]]);
+ p.rr=band(R,[[x=>x>=50,4],[x=>x>=35,3],[x=>x>=25,1],[x=>x>=12,0],[x=>x>=10,1],[x=>x>=6,2],[()=>true,4]]);
+ if(+v.fio2>=0.5){const aa=+v.aa;if(v.aa===''||!(aa>=0&&aa<=800))return null;p.oxy=band(aa,[[x=>x>=500,4],[x=>x>=350,3],[x=>x>=200,2],[()=>true,0]])}
+ else{const po=+v.pao2;if(v.pao2===''||!(po>=20&&po<=600))return null;p.oxy=band(po,[[x=>x>70,0],[x=>x>=61,1],[x=>x>=55,3],[()=>true,4]])}
+ p.ph=band(ph,[[x=>x>=7.7,4],[x=>x>=7.6,3],[x=>x>=7.5,1],[x=>x>=7.33,0],[x=>x>=7.25,2],[x=>x>=7.15,3],[()=>true,4]]);
+ p.na=band(na,[[x=>x>=180,4],[x=>x>=160,3],[x=>x>=155,2],[x=>x>=150,1],[x=>x>=130,0],[x=>x>=120,2],[x=>x>=111,3],[()=>true,4]]);
+ p.k=band(k,[[x=>x>=7,4],[x=>x>=6,3],[x=>x>=5.5,1],[x=>x>=3.5,0],[x=>x>=3,1],[x=>x>=2.5,2],[()=>true,4]]);
+ p.cr=band(cr,[[x=>x>=3.5,4],[x=>x>=2,3],[x=>x>=1.5,2],[x=>x>=0.6,0],[()=>true,2]])*(+v.arf?2:1);
+ p.hct=band(hct,[[x=>x>=60,4],[x=>x>=50,2],[x=>x>=46,1],[x=>x>=30,0],[x=>x>=20,2],[()=>true,4]]);
+ p.wbc=band(w,[[x=>x>=40,4],[x=>x>=20,2],[x=>x>=15,1],[x=>x>=3,0],[x=>x>=1,2],[()=>true,4]]);
+ p.gcs=15-Math.round(g);
+ p.age=band(a,[[x=>x<=44,0],[x=>x<=54,2],[x=>x<=64,3],[x=>x<=74,5],[()=>true,6]]);
+ p.chr=+v.chr;return p}
 add({id:'apache',cat:'Sepsis & Critical care',name:'APACHE II – Acute Physiology And Chronic Health Evaluation II',
 purpose:'ICU severity-of-illness score (0–71) from the <b>worst values in the first 24 hours</b> after ICU admission: 12 physiological variables (Acute Physiology Score), age and chronic health. Enter values; points are assigned automatically.',
 fields:[num('age','Age','years',16,110),num('temp','Temperature (rectal/core)','°C',25,45),num('map','Mean arterial pressure (MAP)','mmHg',10,250),num('hr','Heart rate','/min',10,300),num('rr','Respiratory rate (ventilated or not)','/min',0,100),
@@ -186,25 +242,26 @@ text:`Acute Physiology Score ${aps} + age points ${p.age} + chronic health point
 detail:'<b>Interpretation:</b> Mortality bands are the approximate death rates by score range reported by Knaus et al. (1985) for non-operative and post-operative admissions. The full APACHE II mortality equation additionally needs a diagnostic-category weight; individual predictions are less reliable than cohort comparisons, and calibration in Indian ICUs varies. Use for severity description, research and benchmarking rather than individual treatment-limitation decisions.',
 table:{head:['Score','Non-operative','Post-operative'],rows:[['0–4','4%','1%'],['5–9','8%','3%'],['10–14','15%','7%'],['15–19','25%','12%'],['20–24','40%','30%'],['25–29','55%','35%'],['30–34','75%','73%'],['≥35','85%','88%']],hi:i}}},
 ref:'Knaus WA et al. Crit Care Med 1985;13:818–829.'});
+
 function sapsPts(v){
-const req=['age','hr','sbp','temp','uo','bun','wbc','k','na','hco3','bil','gcs'];if(req.some(x=>v[x]===''||v[x]===undefined))return null;
-const a=+v.age,h=+v.hr,s=+v.sbp,t=+v.temp,u=+v.uo,b=+v.bun,w=+v.wbc,k=+v.k,na=+v.na,hc=+v.hco3,bi=+v.bil,g=+v.gcs;
-const chkR=[[a,16,110],[h,0,300],[s,0,300],[t,25,45],[u,0,20],[b,1,300],[w,0,300],[k,1,10],[na,90,210],[hc,1,60],[bi,0.1,60],[g,3,15]];
-if(chkR.some(([x,lo,hi])=>!(x>=lo&&x<=hi)))return null;const p={};
-p.age=band(a,[[x=>x<40,0],[x=>x<60,7],[x=>x<70,12],[x=>x<75,15],[x=>x<80,16],[()=>true,18]]);
-p.hr=band(h,[[x=>x<40,11],[x=>x<70,2],[x=>x<120,0],[x=>x<160,4],[()=>true,7]]);
-p.sbp=band(s,[[x=>x<70,13],[x=>x<100,5],[x=>x<200,0],[()=>true,2]]);
-p.temp=t>=39?3:0;
-if(+v.vent){const pf=+v.pf;if(v.pf===''||!(pf>=10&&pf<=700))return null;p.pf=pf<100?11:pf<200?9:6}else p.pf=0;
-p.uo=band(u,[[x=>x<0.5,11],[x=>x<1,4],[()=>true,0]]);
-p.bun=band(b,[[x=>x<28,0],[x=>x<84,6],[()=>true,10]]);
-p.wbc=band(w,[[x=>x<1,12],[x=>x<20,0],[()=>true,3]]);
-p.k=band(k,[[x=>x<3,3],[x=>x<5,0],[()=>true,3]]);
-p.na=band(na,[[x=>x<125,5],[x=>x<145,0],[()=>true,1]]);
-p.hco3=band(hc,[[x=>x<15,6],[x=>x<20,3],[()=>true,0]]);
-p.bil=band(bi,[[x=>x<4,0],[x=>x<6,4],[()=>true,9]]);
-p.gcs=band(g,[[x=>x<6,26],[x=>x<9,13],[x=>x<11,7],[x=>x<14,5],[()=>true,0]]);
-p.chr=+v.chr;p.adm=+v.adm;return p}
+ const req=['age','hr','sbp','temp','uo','bun','wbc','k','na','hco3','bil','gcs'];if(req.some(x=>v[x]===''||v[x]===undefined))return null;
+ const a=+v.age,h=+v.hr,s=+v.sbp,t=+v.temp,u=+v.uo,b=+v.bun,w=+v.wbc,k=+v.k,na=+v.na,hc=+v.hco3,bi=+v.bil,g=+v.gcs;
+ const chkR=[[a,16,110],[h,0,300],[s,0,300],[t,25,45],[u,0,20],[b,1,300],[w,0,300],[k,1,10],[na,90,210],[hc,1,60],[bi,0.1,60],[g,3,15]];
+ if(chkR.some(([x,lo,hi])=>!(x>=lo&&x<=hi)))return null;const p={};
+ p.age=band(a,[[x=>x<40,0],[x=>x<60,7],[x=>x<70,12],[x=>x<75,15],[x=>x<80,16],[()=>true,18]]);
+ p.hr=band(h,[[x=>x<40,11],[x=>x<70,2],[x=>x<120,0],[x=>x<160,4],[()=>true,7]]);
+ p.sbp=band(s,[[x=>x<70,13],[x=>x<100,5],[x=>x<200,0],[()=>true,2]]);
+ p.temp=t>=39?3:0;
+ if(+v.vent){const pf=+v.pf;if(v.pf===''||!(pf>=10&&pf<=700))return null;p.pf=pf<100?11:pf<200?9:6}else p.pf=0;
+ p.uo=band(u,[[x=>x<0.5,11],[x=>x<1,4],[()=>true,0]]);
+ p.bun=band(b,[[x=>x<28,0],[x=>x<84,6],[()=>true,10]]);
+ p.wbc=band(w,[[x=>x<1,12],[x=>x<20,0],[()=>true,3]]);
+ p.k=band(k,[[x=>x<3,3],[x=>x<5,0],[()=>true,3]]);
+ p.na=band(na,[[x=>x<125,5],[x=>x<145,0],[()=>true,1]]);
+ p.hco3=band(hc,[[x=>x<15,6],[x=>x<20,3],[()=>true,0]]);
+ p.bil=band(bi,[[x=>x<4,0],[x=>x<6,4],[()=>true,9]]);
+ p.gcs=band(g,[[x=>x<6,26],[x=>x<9,13],[x=>x<11,7],[x=>x<14,5],[()=>true,0]]);
+ p.chr=+v.chr;p.adm=+v.adm;return p}
 add({id:'saps2',cat:'Sepsis & Critical care',name:'SAPS II – Simplified Acute Physiology Score II',
 purpose:'ICU severity score (0–163) with a published hospital-mortality equation. Uses the <b>worst value in the first 24 hours</b> of ICU stay (age ≥18; burns, coronary care and cardiac surgery patients were excluded from derivation).',
 fields:[num('age','Age','years',16,110),num('hr','Heart rate (worst)','/min',0,300),num('sbp','Systolic blood pressure (worst)','mmHg',0,300),num('temp','Highest temperature','°C',25,45),
@@ -218,6 +275,8 @@ return{score:`${s} / 163`,cat:`Predicted hospital mortality ${r1(m)}%`,
 text:`logit = −7.7631 + 0.0737×${s} + 0.9971×ln(${s}+1) = ${lg.toFixed(3)}.<br>Points: age ${p.age}, HR ${p.hr}, SBP ${p.sbp}, temp ${p.temp}, PaO₂/FiO₂ ${p.pf}, urine ${p.uo}, BUN ${p.bun}, WBC ${p.wbc}, K ${p.k}, Na ${p.na}, HCO₃ ${p.hco3}, bilirubin ${p.bil}, GCS ${p.gcs}, chronic ${p.chr}, admission ${p.adm}.`,
 detail:'<b>Interpretation:</b> SAPS II was calibrated in European/North American ICUs in 1991–92; contemporary ICUs usually have <i>lower</i> observed mortality than predicted (over-prediction). Best used to compare observed with expected mortality (standardised mortality ratio) across a unit, not for individual prognosis.'}},
 ref:'Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957–2963.'});
+
+/* ===================== RESPIRATORY ===================== */
 add({id:'curb',cat:'Respiratory',name:'CURB-65 – Community-acquired pneumonia severity',
 purpose:'Predicts 30-day mortality in community-acquired pneumonia (CAP) to guide site of care.',
 fields:[chk('c','<b>C</b>onfusion – new disorientation in person, place or time (AMT – Abbreviated Mental Test – ≤ 8)'),chk('u','<b>U</b>rea > 7 mmol/L (BUN > 19 mg/dL)'),chk('r','<b>R</b>espiratory rate ≥ 30 /min'),chk('b','<b>B</b>lood pressure: systolic < 90 or diastolic ≤ 60 mmHg'),chk('a','Age ≥ <b>65</b> years')],
@@ -226,6 +285,7 @@ return{score:`${s} / 5`,cat:s<=1?'Low severity':s===2?'Moderate severity':'High 
 detail:'<b>Interpretation (British Thoracic Society):</b> 0–1 – consider home treatment; 2 – consider short inpatient stay or hospital-supervised outpatient care; 3–5 – manage in hospital as severe pneumonia; assess for ICU/HDU especially at 4–5. Clinical judgement, oxygenation, comorbidity and social factors override the score. PSI is a more detailed alternative.',
 table:{head:['Score','30-day mortality'],rows:[['0','0.7%'],['1','2.1%'],['2','9.2%'],['3','14.5%'],['4','40%'],['5','57%']],hi:s}}},
 ref:'Lim WS et al. Thorax 2003;58:377. BTS CAP guideline 2009.'});
+
 add({id:'psi',cat:'Respiratory',name:'PSI / PORT – Pneumonia Severity Index',
 purpose:'PSI (Pneumonia Severity Index, from the Pneumonia Patient Outcomes Research Team – PORT) stratifies adults with community-acquired pneumonia into five classes of 30-day mortality, to support decisions on outpatient versus inpatient care.',
 fields:[num('age','Age','years',18,110),sel('sex','Sex',[['Male',0],['Female (−10)',-10]]),chk('nh','Nursing-home resident',10),
@@ -242,6 +302,7 @@ return{score:classI?'Class I (no points needed)':`${s} points`,cat:`Risk class $
 detail:'<b>Interpretation:</b> Class I = age ≤50 with none of the 5 comorbidities and none of the 5 examination abnormalities (no laboratory tests needed). Otherwise points are summed: II ≤70, III 71–90, IV 91–130, V >130. PSI is heavily age-weighted and may under-estimate severity in young patients with severe hypoxaemia; always combine with clinical judgement (IDSA/ATS – Infectious Diseases Society of America/American Thoracic Society – 2019 prefers PSI over CURB-65 for site-of-care decisions).',
 table:{head:['Class','Points','30-day mortality'],rows:[['I','Algorithm','0.1%'],['II','≤ 70','0.6%'],['III','71–90','0.9%'],['IV','91–130','9.3%'],['V','> 130','27.0%']],hi:k}}},
 ref:'Fine MJ et al. NEJM 1997;336:243–250. Metlay JP et al. IDSA/ATS CAP guideline 2019.'});
+
 add({id:'smartcop',cat:'Respiratory',name:'SMART-COP – need for intensive respiratory or vasopressor support in CAP',
 purpose:'Predicts the need for <b>intensive respiratory or vasopressor support (IRVS)</b> – mechanical ventilation, non-invasive ventilation or vasopressors – in community-acquired pneumonia.',
 fields:[num('age','Age (sets age-adjusted thresholds)','years',18,110),
@@ -254,6 +315,7 @@ text:`<b>Risk of needing IRVS: ${['low','moderate (≈1 in 8)','high (≈1 in 3)
 detail:'<b>Interpretation:</b> A score ≥3 identified 92% of patients who needed IRVS in the derivation study – these patients warrant early ICU/HDU review. SMART-COP predicts need for organ support, not mortality.',
 table:{head:['Score','Risk','Approx. need for IRVS'],rows:[['0–2','Low','Low'],['3–4','Moderate','1 in 8'],['5–6','High','1 in 3'],['≥ 7','Very high','2 in 3']],hi:k}}},
 ref:'Charles PGP et al. Clin Infect Dis 2008;47:375–384.'});
+
 add({id:'wells',cat:'Respiratory',name:'Wells score – Pulmonary Embolism (PE) probability',
 purpose:'Estimates the clinical (pre-test) probability of pulmonary embolism to decide between D-dimer testing and CT pulmonary angiography (CTPA).',
 fields:[chk('dvt','Clinical signs/symptoms of deep vein thrombosis (DVT): leg swelling and pain on palpation of deep veins',3),chk('alt','PE is the most likely diagnosis (alternative diagnosis less likely)',3),chk('hr','Heart rate > 100 /min',1.5),chk('imm','Immobilisation ≥ 3 days or surgery in the previous 4 weeks',1.5),chk('prev','Previous DVT or PE',1.5),chk('hae','Haemoptysis',1),chk('ca','Active malignancy (treatment within 6 months or palliative)',1)],
@@ -261,6 +323,7 @@ calc(v){const s=sum(v,['dvt','alt','hr','imm','prev','hae','ca']);const three=s<
 return{score:String(s),cat:s>4?'PE likely (two-tier)':'PE unlikely (two-tier)',text:`Three-tier probability: <b>${three}</b> (<2 low, 2–6 moderate, >6 high).`,
 detail:'<b>Interpretation:</b> <i>PE unlikely</i> (≤4): measure D-dimer – a normal (or age-adjusted: age × 10 µg/L FEU if >50 years) D-dimer excludes PE; if low clinical suspicion, the PERC (Pulmonary Embolism Rule-out Criteria) rule may avoid D-dimer. <i>PE likely</i> (>4): proceed directly to CTPA (or V/Q scan); consider empirical anticoagulation while awaiting imaging if bleeding risk is acceptable.'}},
 ref:'Wells PS et al. Thromb Haemost 2000;83:416. van Belle A et al. JAMA 2006;295:172.'});
+
 add({id:'years',cat:'Respiratory',name:'YEARS algorithm – suspected Pulmonary Embolism',
 purpose:'Simplified diagnostic algorithm for suspected PE that uses a D-dimer threshold that varies with three clinical items, reducing CTPA use.',
 fields:[chk('dvt','Clinical signs of deep vein thrombosis'),chk('hae','Haemoptysis'),chk('alt','PE is the most likely diagnosis'),num('dd','D-dimer','ng/mL FEU (fibrinogen-equivalent units)',0,100000,'µg/mL FEU × 1000 = ng/mL FEU. If your laboratory reports D-dimer units (DDU), FEU ≈ 2 × DDU.')],
@@ -269,6 +332,7 @@ return{score:`${s} YEARS item${s===1?'':'s'}`,cat:out?'PE excluded – no CTPA':
 text:`Applicable D-dimer threshold: <b>${t} ng/mL FEU</b>. Patient D-dimer ${d} ng/mL → ${out?'below threshold: PE is considered excluded without imaging.':'at or above threshold: perform CTPA.'}`,
 detail:'<b>Interpretation:</b> 0 items → PE excluded if D-dimer < 1000 ng/mL; ≥1 item → PE excluded if D-dimer < 500 ng/mL; otherwise CTPA. In the YEARS study, 3-month VTE (venous thromboembolism) incidence after exclusion was 0.43% and CTPA use fell by 14 percentage points. Not validated in haemodynamically unstable patients or those already anticoagulated; a pregnancy-adapted version exists (Artemis study).'}},
 ref:'van der Hulle T et al. Lancet 2017;390:289–297.'});
+
 add({id:'spesi',cat:'Respiratory',name:'sPESI – simplified Pulmonary Embolism Severity Index',
 purpose:'Predicts 30-day mortality in confirmed acute pulmonary embolism; identifies low-risk patients suitable for early discharge.',
 fields:['Age > 80 years','History of cancer','Chronic cardiopulmonary disease (heart failure or chronic lung disease)','Heart rate ≥ 110 /min','Systolic BP < 100 mmHg','Arterial oxygen saturation < 90%'].map((l,i)=>chk('x'+i,l)),
@@ -276,6 +340,7 @@ calc(v){const s=sum(v,[0,1,2,3,4,5].map(i=>'x'+i));return{score:`${s} / 6`,cat:s
 text:s===0?'<b>30-day mortality ≈ 1.0%</b> (95% CI 0–2.1%).':'<b>30-day mortality ≈ 10.9%</b> (95% CI 8.5–13.2%).',
 detail:'<b>Interpretation (ESC – European Society of Cardiology – 2019):</b> sPESI 0 without RV (right ventricular) dysfunction or raised troponin and without other contraindications → consider early discharge/home treatment (also check Hestia criteria). sPESI ≥1 → intermediate risk; assess RV function on echo/CT and troponin to separate intermediate-low from intermediate-high risk. Haemodynamic instability defines high-risk PE regardless of score.'}},
 ref:'Jiménez D et al. Arch Intern Med 2010;170:1383. Konstantinides SV et al. ESC PE guideline 2019.'});
+
 add({id:'bode',cat:'Respiratory',name:'BODE index – COPD prognosis',
 purpose:'Predicts mortality in COPD (chronic obstructive pulmonary disease) from <b>B</b>ody-mass index, airflow <b>O</b>bstruction, <b>D</b>yspnoea and <b>E</b>xercise capacity.',
 fields:[sel('f','Airflow obstruction – FEV₁ (forced expiratory volume in 1 s), % predicted (post-bronchodilator)',[['≥ 65',0],['50–64',1],['36–49',2],['≤ 35',3]]),
@@ -286,12 +351,16 @@ calc(v){const s=sum(v,['f','w','d','b']);const q=s<=2?1:s<=4?2:s<=6?3:4;return{s
 text:`Quartile ${q} (${['0–2','3–4','5–6','7–10'][q-1]}). Each 1-point increase raises the hazard of all-cause death by 34% (HR 1.34) and of respiratory death by 62% (HR 1.62).`,
 detail:'<b>Interpretation:</b> Higher quartiles carry progressively higher mortality; in the derivation cohort, the highest quartile (7–10) had roughly 80% mortality at 52 months. BODE predicts death better than FEV₁ alone. A BODE of 7–10 is one criterion for lung-transplant referral consideration (ISHLT – International Society for Heart and Lung Transplantation).'}},
 ref:'Celli BR et al. NEJM 2004;350:1005–1012.'});
+
 add({id:'gold',cat:'Respiratory',name:'GOLD – COPD spirometric grade and A/B/E group',custom:'gold',
 purpose:'GOLD (Global Initiative for Chronic Obstructive Lung Disease) classification: spirometric severity grade 1–4 plus the A/B/E assessment group that guides initial pharmacological therapy.',
 ref:'GOLD 2025 Report (Global Strategy for the Diagnosis, Management and Prevention of COPD).'});
+
+/* ===================== CARDIOVASCULAR ===================== */
 add({id:'prevent',cat:'Cardiovascular',name:'PREVENT – AHA 10-year total CVD risk (with embedded eGFR)',custom:'prevent',
 purpose:'AHA (American Heart Association) PREVENT™ (Predicting Risk of cardiovascular disease EVENTs) base model: 10-year risk of <b>total cardiovascular disease (CVD)</b> = atherosclerotic CVD (ASCVD: myocardial infarction, stroke, coronary death) <i>plus</i> heart failure, in adults aged 30–79 without known CVD. eGFR is calculated from creatinine within the form.',
 ref:'Khan SS et al. Circulation 2024;149:430–449.'});
+
 add({id:'grace',cat:'Cardiovascular',name:'GRACE – Global Registry of Acute Coronary Events (in-hospital mortality)',
 purpose:'Predicts <b>in-hospital death</b> in acute coronary syndrome (ACS: unstable angina, NSTEMI – non-ST-elevation myocardial infarction – or STEMI – ST-elevation MI) from admission variables. This is the original GRACE point score (Granger 2003), not the GRACE 2.0 continuous model.',
 fields:[num('age','Age','years',18,110),num('hr','Heart rate at admission','/min',20,300),num('sbp','Systolic BP at admission','mmHg',40,300),num('cr','Serum creatinine','mg/dL',0.1,20,'µmol/L ÷ 88.4 = mg/dL'),
@@ -309,18 +378,21 @@ let m;if(t<=60)m='≤ 0.2';else if(t>=250)m='≥ 52';else{for(let i=1;i<knots.le
 const st=+v.type;const cat=st?(t<=125?'Low risk (in-hospital death < 2%)':t<=154?'Intermediate risk (2–5%)':'High risk (> 5%)'):(t<=108?'Low risk (in-hospital death < 1%)':t<=140?'Intermediate risk (1–3%)':'High risk (> 3%)');
 return{score:`${t} points`,cat,text:`<b>Estimated in-hospital mortality ≈ ${m}%</b> (Granger nomogram; interpolated between published points).<br>Points: age ${pa}, HR ${ph}, SBP ${ps}, creatinine ${pc}, Killip ${+v.kil}, arrest ${+v.arr||0}, ST ${+v.st||0}, biomarkers ${+v.enz||0}.`,
 detail:'<b>Interpretation:</b> In NSTE-ACS, a GRACE score <b>> 140</b> is a high-risk criterion supporting an <b>early invasive strategy (angiography within 24 h)</b> (ESC 2023 ACS guideline). In STEMI, the score gives prognostic information only and must never delay reperfusion. For 6-month death/MI, use the GRACE 2.0 online calculator.'}},
-ref:'Granger CB et al. Arch Intern Med 2003;163:2345–2353. Byrne RA et al. ESC ACS guideline 2023. Point table and nomogram cross-checked with published reproductions.'});
+ref:'Granger CB et al. Arch Intern Med 2003;163:2345–2353. Byrne RA et al. ESC ACS guideline 2023.'});
+
 add({id:'heart',cat:'Cardiovascular',name:'HEART score – chest pain in the emergency department',
 purpose:'Predicts 6-week <b>MACE</b> (major adverse cardiac events: acute myocardial infarction, PCI – percutaneous coronary intervention, CABG – coronary artery bypass grafting, or death) in undifferentiated chest pain. Acronym: <b>H</b>istory, <b>E</b>CG, <b>A</b>ge, <b>R</b>isk factors, <b>T</b>roponin.',
 fields:[sel('h','History',[['Slightly suspicious',0],['Moderately suspicious',1],['Highly suspicious',2]]),sel('e','ECG',[['Normal',0],['Non-specific repolarisation disturbance (LBBB, LVH, paced rhythm, digoxin effect)',1],['Significant ST deviation',2]]),sel('a','Age',[['< 45',0],['45–64',1],['≥ 65',2]]),sel('r','Risk factors (hypertension, hypercholesterolaemia, diabetes, obesity BMI >30, smoking, family history)',[['None known',0],['1–2 risk factors',1],['≥ 3 risk factors or known atherosclerotic disease',2]]),sel('t','Initial troponin',[['≤ normal limit',0],['1–3 × normal limit',1],['> 3 × normal limit',2]])],
 calc(v){const s=sum(v,['h','e','a','r','t']);const k=s<=3?0:s<=6?1:2;return{score:`${s} / 10`,cat:['Low risk','Moderate risk','High risk'][k],text:`<b>6-week MACE ≈ ${['1.7%','16.6%','50.1%'][k]}</b>.`,
 detail:'<b>Interpretation:</b> 0–3 – low risk; with serial troponin negative, consider early discharge with outpatient follow-up. 4–6 – admit for observation, serial troponins and non-invasive testing. 7–10 – early invasive strategy. LBBB: left bundle branch block; LVH: left ventricular hypertrophy.',table:{head:['Score','Risk','6-week MACE'],rows:[['0–3','Low','1.7%'],['4–6','Moderate','16.6%'],['7–10','High','50.1%']],hi:k}}},
 ref:'Six AJ et al. Neth Heart J 2008;16:191. Backus BE et al. Int J Cardiol 2013;168:2153.'});
+
 add({id:'timi',cat:'Cardiovascular',name:'TIMI – Thrombolysis In Myocardial Infarction risk score (UA/NSTEMI)',
 purpose:'Predicts 14-day risk of all-cause death, new or recurrent MI, or severe recurrent ischaemia requiring urgent revascularisation in unstable angina (UA) / NSTEMI.',
 fields:['Age ≥ 65 years','≥ 3 CAD (coronary artery disease) risk factors: family history, hypertension, hypercholesterolaemia, diabetes, current smoker','Known CAD (stenosis ≥ 50%)','Aspirin use in the past 7 days','Severe angina (≥ 2 episodes in 24 h)','ST deviation ≥ 0.5 mm on ECG','Positive cardiac marker'].map((l,i)=>chk('x'+i,l)),
 calc(v){const s=sum(v,[0,1,2,3,4,5,6].map(i=>'x'+i));const r=['4.7','4.7','8.3','13.2','19.9','26.2','40.9','40.9'][s];return{score:`${s} / 7`,cat:s<=2?'Low risk':s<=4?'Intermediate risk':'High risk',text:`<b>14-day composite event rate ≈ ${r}%</b>.`,detail:'<b>Interpretation:</b> Higher scores derive greater benefit from enoxaparin, glycoprotein IIb/IIIa inhibitors and an early invasive strategy. GRACE has better discrimination and is preferred by ESC guidelines.',table:{head:['Score','14-day event rate'],rows:[['0–1','4.7%'],['2','8.3%'],['3','13.2%'],['4','19.9%'],['5','26.2%'],['6–7','40.9%']],hi:Math.max(0,Math.min(s,6)-1)}}},
 ref:'Antman EM et al. JAMA 2000;284:835–842.'});
+
 add({id:'cha',cat:'Cardiovascular',name:'CHA₂DS₂-VASc / CHA₂DS₂-VA – stroke risk in atrial fibrillation',
 purpose:'Estimates stroke risk in non-valvular atrial fibrillation (AF) to guide oral anticoagulation (OAC). Acronym: <b>C</b>ongestive heart failure, <b>H</b>ypertension, <b>A</b>ge ≥75 (2), <b>D</b>iabetes, <b>S</b>troke/TIA/thromboembolism (2), <b>V</b>ascular disease, <b>A</b>ge 65–74, <b>S</b>ex <b>c</b>ategory (female).',
 fields:[chk('c','Congestive heart failure or LV (left ventricular) systolic dysfunction'),chk('h','Hypertension'),sel('a','Age',[['< 65',0],['65–74',1],['≥ 75',2]]),chk('d','Diabetes mellitus'),chk('s','Prior stroke, TIA or thromboembolism',2),chk('v','Vascular disease (prior MI, peripheral artery disease, aortic plaque)'),chk('f','Female sex')],
@@ -329,6 +401,7 @@ const rec=va>=2?'Oral anticoagulation is <b>recommended</b>':va===1?'Oral antico
 return{score:`CHA₂DS₂-VASc ${vasc} / 9`,cat:`CHA₂DS₂-VA ${va} / 8`,text:`${rec} (ESC 2024, based on CHA₂DS₂-VA).`,
 detail:'<b>Interpretation:</b> ESC 2024 removed female sex (CHA₂DS₂-VA) because it is an age-dependent risk modifier rather than an independent risk factor. ACC/AHA 2023 still uses CHA₂DS₂-VASc: OAC recommended at ≥2 (men) / ≥3 (women), reasonable at 1 (men) / 2 (women). DOACs (direct oral anticoagulants) are preferred over warfarin except in mechanical valves or moderate–severe mitral stenosis. Assess bleeding risk (HAS-BLED) to correct modifiable factors – not to withhold OAC.'}},
 ref:'Lip GYH et al. Chest 2010;137:263. Van Gelder IC et al. ESC AF guideline 2024. Joglar JA et al. ACC/AHA AF guideline 2023.'});
+
 add({id:'hasbled',cat:'Cardiovascular',name:'HAS-BLED – major bleeding risk on anticoagulation',
 purpose:'Predicts 1-year major bleeding risk in AF patients on anticoagulation. Acronym: <b>H</b>ypertension, <b>A</b>bnormal renal/liver function, <b>S</b>troke, <b>B</b>leeding, <b>L</b>abile INR, <b>E</b>lderly, <b>D</b>rugs/alcohol.',
 fields:[chk('h','Hypertension – uncontrolled, systolic > 160 mmHg'),chk('ar','Abnormal renal function – dialysis, transplant or creatinine > 2.26 mg/dL (> 200 µmol/L)'),chk('al','Abnormal liver function – cirrhosis, or bilirubin > 2× and AST/ALT > 3× upper limit of normal'),chk('s','Stroke – prior'),chk('b','Bleeding – prior major bleeding or predisposition (e.g., anaemia, thrombocytopenia)'),chk('l','Labile INR (international normalised ratio) – time in therapeutic range < 60%'),chk('e','Elderly – age > 65 years'),chk('dr','Drugs – concomitant antiplatelet or NSAID (non-steroidal anti-inflammatory drug)'),chk('dl','Alcohol – ≥ 8 drinks/week')],
@@ -336,6 +409,8 @@ calc(v){const s=sum(v,['h','ar','al','s','b','l','e','dr','dl']);const r=['1.13'
 return{score:`${s} / 9`,cat:s>=3?'High bleeding risk':'Low–moderate bleeding risk',text:`<b>Major bleeds ≈ ${r} per 100 patient-years</b>${s>=5?' (≥5: limited data; 12.5 reported for score 5)':''}.`,
 detail:'<b>Interpretation:</b> HAS-BLED ≥3 flags high bleeding risk: address modifiable factors (control blood pressure, stop unnecessary antiplatelets/NSAIDs, reduce alcohol, improve INR control or switch to a DOAC) and review more frequently. A high score alone is <i>not</i> a reason to withhold anticoagulation.',table:{head:['Score','Major bleeds /100 patient-years'],rows:[['0','1.13'],['1','1.02'],['2','1.88'],['3','3.74'],['4','8.70'],['5','12.50']],hi:Math.min(s,5)}}},
 ref:'Pisters R et al. Chest 2010;138:1093–1100.'});
+
+/* ===================== STROKE & NEUROLOGY ===================== */
 const nOpt=[['0 – no drift',0],['1 – drift',1],['2 – some effort against gravity',2],['3 – no effort against gravity',3],['4 – no movement',4],['UN – amputation/joint fusion (scored 0)',0]];
 add({id:'nihss',cat:'Stroke & Neurology',name:'NIHSS – National Institutes of Health Stroke Scale',
 purpose:'Quantifies neurological deficit in acute stroke (0–42); used for thrombolysis/thrombectomy decisions and monitoring.',
@@ -343,18 +418,22 @@ fields:[sel('1a','1a. Level of consciousness',[['0 – alert',0],['1 – not ale
 calc(v){const ids=['1a','1b','1c','2','3','4','5a','5b','6a','6b','7','8','9','10','11'];const s=sum(v,ids);const c=s===0?'No stroke symptoms':s<=4?'Minor stroke':s<=15?'Moderate stroke':s<=20?'Moderate-to-severe stroke':'Severe stroke';
 return{score:`${s} / 42`,cat:c,text:'',detail:'<b>Interpretation:</b> 1–4 minor; 5–15 moderate; 16–20 moderate–severe; 21–42 severe. NIHSS ≥6 with anterior-circulation large-vessel occlusion supports mechanical thrombectomy; a disabling deficit (regardless of absolute score) supports thrombolysis within the time window. Posterior-circulation strokes may score low despite severity. Certified NIHSS training is recommended.'}},
 ref:'Brott T et al. Stroke 1989;20:864.'});
+
 add({id:'abcd2',cat:'Stroke & Neurology',name:'ABCD² – stroke risk after TIA',
 purpose:'Estimates early stroke risk after a transient ischaemic attack (TIA). Acronym: <b>A</b>ge, <b>B</b>lood pressure, <b>C</b>linical features, <b>D</b>uration, <b>D</b>iabetes.',
 fields:[chk('a','Age ≥ 60 years'),chk('b','Blood pressure ≥ 140/90 mmHg at first assessment'),sel('c','Clinical features',[['Other symptoms',0],['Speech disturbance without weakness',1],['Unilateral weakness',2]]),sel('d','Duration of symptoms',[['< 10 minutes',0],['10–59 minutes',1],['≥ 60 minutes',2]]),chk('dm','Diabetes')],
 calc(v){const s=sum(v,['a','b','c','d','dm']);const k=s<=3?0:s<=5?1:2;return{score:`${s} / 7`,cat:['Low risk','Moderate risk','High risk'][k],text:`<b>2-day stroke risk ≈ ${['1.0%','4.1%','8.1%'][k]}</b>; 7-day ≈ ${['1.2%','5.9%','11.7%'][k]}; 90-day ≈ ${['3.1%','9.8%','17.8%'][k]}.`,
 detail:'<b>Interpretation:</b> Current guidelines (NICE – National Institute for Health and Care Excellence – 2019, AHA 2021) recommend that <i>all</i> suspected TIAs be assessed urgently (within 24 h) irrespective of ABCD², because the score misses patients with atrial fibrillation or carotid stenosis. Start antiplatelet therapy and arrange brain and vascular imaging promptly.',table:{head:['Score','2-day','7-day','90-day'],rows:[['0–3','1.0%','1.2%','3.1%'],['4–5','4.1%','5.9%','9.8%'],['6–7','8.1%','11.7%','17.8%']],hi:k}}},
 ref:'Johnston SC et al. Lancet 2007;369:283–292.'});
+
 add({id:'ich',cat:'Stroke & Neurology',name:'ICH score – Intracerebral Haemorrhage',
 purpose:'Predicts 30-day mortality after spontaneous intracerebral haemorrhage.',
 fields:[sel('g','GCS (Glasgow Coma Scale)',[['13–15',0],['5–12',1],['3–4',2]]),chk('v','ICH volume ≥ 30 mL (ABC/2 method on CT)'),chk('ivh','Intraventricular haemorrhage (IVH) present'),chk('inf','Infratentorial origin'),chk('a','Age ≥ 80 years')],
 calc(v){const s=sum(v,['g','v','ivh','inf','a']);const m=['0%','13%','26%','72%','97%','100%','100% (predicted; no patients in cohort)'][s];return{score:`${s} / 6`,cat:`30-day mortality ≈ ${m}`,text:'',
 detail:'<b>Interpretation:</b> The ICH score is a communication and research tool. Self-fulfilling prophecy is a concern: AHA/ASA 2022 advises <i>against</i> using the score alone to limit care or make DNR (do-not-resuscitate) decisions in the first 24 h; full aggressive care is recommended initially.',table:{head:['Score','30-day mortality'],rows:[['0','0%'],['1','13%'],['2','26%'],['3','72%'],['4','97%'],['5','100%'],['6','100% (predicted)']],hi:s}}},
 ref:'Hemphill JC et al. Stroke 2001;32:891–897. Greenberg SM et al. AHA/ASA ICH guideline 2022.'});
+
+/* ===================== DELIRIUM ===================== */
 add({id:'4at',cat:'Delirium',name:'4AT – rapid delirium assessment',
 purpose:'Rapid (<2 min) screening test for delirium and cognitive impairment; can be used in drowsy or agitated patients. Items: <b>A</b>lertness, <b>A</b>MT4 (Abbreviated Mental Test – 4), <b>A</b>ttention, <b>A</b>cute change.',
 fields:[sel('al','1. Alertness – observe; if asleep, attempt to wake with speech or gentle touch',[['Normal (fully alert, not agitated) or mild sleepiness < 10 s after waking, then normal',0],['Clearly abnormal',4]]),
@@ -364,92 +443,91 @@ sel('ac','4. Acute change or fluctuating course – evidence of significant chan
 calc(v){const s=sum(v,['al','amt','att','ac']);return{score:`${s} / 12`,cat:s>=4?'Possible delirium ± cognitive impairment':s>=1?'Possible cognitive impairment':'Delirium or severe cognitive impairment unlikely',
 text:'',detail:'<b>Interpretation:</b> ≥4 – possible delirium with or without cognitive impairment: perform a full clinical assessment, look for causes (infection, drugs, metabolic, urinary retention, constipation, pain, hypoxia) and start non-pharmacological measures. 1–3 – possible cognitive impairment: more detailed cognitive testing and collateral history. 0 – delirium or severe cognitive impairment unlikely (delirium still possible if item 4 information is incomplete). Sensitivity ≈ 88%, specificity ≈ 88% for delirium (meta-analysis).'}},
 ref:'4AT © 2011–2014 MacLullich, Ryan, Cash; free to use (www.the4at.com). Tieges Z et al. Age Ageing 2021;50:733.'});
+
+/* ===================== STAGING TABLES ===================== */
 const tbl=(id,cat,name,purpose,rows,ref)=>add({id,cat,name,purpose,rows,ref});
 tbl('mrs','Stroke & Neurology','mRS – modified Rankin Scale','Global disability/dependence after stroke; mRS 0–2 is commonly defined as functional independence ("good outcome").',[['0','No symptoms'],['1','No significant disability despite symptoms; able to carry out all usual activities'],['2','Slight disability; unable to do all previous activities but looks after own affairs without help'],['3','Moderate disability; needs some help but walks without assistance'],['4','Moderately severe disability; unable to walk or attend to bodily needs without assistance'],['5','Severe disability; bedridden, incontinent, requires constant nursing care'],['6','Dead']],'van Swieten JC et al. Stroke 1988;19:604.');
 tbl('nyha','Staging','NYHA – New York Heart Association functional class','Symptom-based functional classification in heart failure; can change with treatment.',[['I','No limitation of physical activity; ordinary activity does not cause undue breathlessness, fatigue or palpitations'],['II','Slight limitation; comfortable at rest, ordinary activity causes symptoms'],['III','Marked limitation; comfortable at rest, less-than-ordinary activity causes symptoms'],['IV','Unable to carry on any physical activity without discomfort; symptoms at rest']],'NYHA Criteria Committee, 1994.');
 tbl('hfstage','Staging','ACC/AHA heart failure stages A–D','Progressive structural staging of heart failure (patients do not move backwards through stages).',[['A – At risk','Hypertension, diabetes, obesity, CAD, cardiotoxin exposure or family history of cardiomyopathy; no symptoms, structural heart disease or abnormal biomarkers'],['B – Pre-HF','No symptoms, but structural heart disease, raised filling pressures, or raised natriuretic peptide/troponin'],['C – Symptomatic HF','Structural heart disease with current or previous symptoms of heart failure'],['D – Advanced HF','Marked symptoms interfering with daily life and recurrent hospitalisations despite optimal GDMT (guideline-directed medical therapy)']],'Heidenreich PA et al. AHA/ACC/HFSA HF guideline 2022.');
 tbl('killip','Staging','Killip class – acute myocardial infarction','Bedside clinical classification of heart failure in acute MI; strongly predicts short-term mortality (original 1967 cohort rates).',[['I','No clinical signs of heart failure – mortality ≈ 6%'],['II','Crackles in lungs, S3 gallop, raised jugular venous pressure – ≈ 17%'],['III','Frank acute pulmonary oedema – ≈ 38%'],['IV','Cardiogenic shock (hypotension SBP <90 mmHg with peripheral vasoconstriction, oliguria, cyanosis) – ≈ 81%']],'Killip T, Kimball JT. Am J Cardiol 1967;20:457.');
 tbl('ccs','Staging','CCS – Canadian Cardiovascular Society angina grading','Severity of stable angina by the activity that provokes it.',[['I','Ordinary activity (walking, climbing stairs) does not cause angina; angina with strenuous, rapid or prolonged exertion'],['II','Slight limitation: angina walking or climbing stairs rapidly, uphill, after meals, in cold/wind, under emotional stress; walking >2 blocks on level or >1 flight of stairs'],['III','Marked limitation: angina walking 1–2 blocks on level or 1 flight of stairs at normal pace'],['IV','Inability to carry out any physical activity without discomfort; angina may be present at rest']],'Campeau L. Circulation 1976;54:522.');
+
+/* ===================== shared equations ===================== */
 function ckdepi(age,sex,cr){const k=sex==='F'?0.7:0.9,al=sex==='F'?-0.241:-0.302;return 142*Math.pow(Math.min(cr/k,1),al)*Math.pow(Math.max(cr/k,1),-1.2)*Math.pow(0.9938,age)*(sex==='F'?1.012:1)}
 function gStage(e){return e>=90?'G1':e>=60?'G2':e>=45?'G3a':e>=30?'G3b':e>=15?'G4':'G5'}
 const gDesc={G1:'Normal or high',G2:'Mildly decreased',G3a:'Mildly to moderately decreased',G3b:'Moderately to severely decreased',G4:'Severely decreased',G5:'Kidney failure'};
 const KDIGO=[['Low','Moderate','High'],['Low','Moderate','High'],['Moderate','High','Very high'],['High','Very high','Very high'],['Very high','Very high','Very high'],['Very high','Very high','Very high']];
 function prevent10(o){const{age:a,sex,tc,hdl:hd,sbp:sb,dm,sm,egfr:e,bptx:ht,statin:st}=o;
-const A=(a-55)/10,N=(tc-hd)/38.67-3.5,H=(hd/38.67-1.3)/0.3,S1=(Math.min(sb,110)-110)/20,S2=(Math.max(sb,110)-130)/20,E1=(Math.min(e,60)-60)/-15,E2=(Math.max(e,60)-90)/-15;
-const F=[-3.307728,0.7939329,0.0305239,-0.1606857,-0.2394003,0.360078,0.8667604,0.5360739,0.6045917,0.0433769,0.3151672,-0.1477655,-0.0663612,0.1197879,-0.0819715,0.0306769,-0.0946348,-0.27057,-0.078715,-0.1637806];
-const M=[-3.031168,0.7688528,0.0736174,-0.0954431,-0.4347345,0.3362658,0.7692857,0.4386871,0.5378979,0.0164827,0.288879,-0.1337349,-0.0475924,0.150273,-0.0517874,0.0191169,-0.1049477,-0.2251948,-0.0895067,-0.1543702];
-const X=[1,A,N,H,S1,S2,dm,sm,E1,E2,ht,st,S2*ht,N*st,A*N,A*H,A*S2,A*dm,A*sm,A*E1];const b=sex==='F'?F:M;return 100*logistic(X.reduce((s,x,i)=>s+x*b[i],0))}
+ const A=(a-55)/10,N=(tc-hd)/38.67-3.5,H=(hd/38.67-1.3)/0.3,S1=(Math.min(sb,110)-110)/20,S2=(Math.max(sb,110)-130)/20,E1=(Math.min(e,60)-60)/-15,E2=(Math.max(e,60)-90)/-15;
+ const F=[-3.307728,0.7939329,0.0305239,-0.1606857,-0.2394003,0.360078,0.8667604,0.5360739,0.6045917,0.0433769,0.3151672,-0.1477655,-0.0663612,0.1197879,-0.0819715,0.0306769,-0.0946348,-0.27057,-0.078715,-0.1637806];
+ const M=[-3.031168,0.7688528,0.0736174,-0.0954431,-0.4347345,0.3362658,0.7692857,0.4386871,0.5378979,0.0164827,0.288879,-0.1337349,-0.0475924,0.150273,-0.0517874,0.0191169,-0.1049477,-0.2251948,-0.0895067,-0.1543702];
+ const X=[1,A,N,H,S1,S2,dm,sm,E1,E2,ht,st,S2*ht,N*st,A*N,A*H,A*S2,A*dm,A*sm,A*E1];const b=sex==='F'?F:M;return 100*logistic(X.reduce((s,x,i)=>s+x*b[i],0))}
 (function(){
 const $=id=>document.getElementById(id);const app=$('app'),menu=$('menu');let cur='';
+function closeMenu(){document.body.classList.remove('menu-open');$('tog').setAttribute('aria-expanded','false')}
 function buildMenu(){const q=$('q').value.toLowerCase();menu.innerHTML='';
-[...new Set(C.map(c=>c.cat))].forEach(cat=>{const L=C.filter(c=>c.cat===cat&&(c.name+' '+cat).toLowerCase().includes(q));if(!L.length)return;
-const h=document.createElement('h3');h.textContent=cat;menu.appendChild(h);
-L.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.name;if(c.id===cur)b.className='on';
-b.addEventListener('click',()=>{show(c.id);document.body.classList.remove('menu-open');$('tog').setAttribute('aria-expanded','false');window.scrollTo(0,0)});menu.appendChild(b)})})}
+ [...new Set(C.map(c=>c.cat))].forEach(cat=>{const L=C.filter(c=>c.cat===cat&&(c.name+' '+cat).toLowerCase().includes(q));if(!L.length)return;
+  const h=document.createElement('h3');h.textContent=cat;menu.appendChild(h);
+  L.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.name;if(c.id===cur)b.className='on';b.addEventListener('click',()=>{show(c.id);closeMenu();window.scrollTo(0,0);$('main').scrollTop=0});menu.appendChild(b)})})}
 $('q').addEventListener('input',buildMenu);
 function refNote(r){const p=document.createElement('p');p.className='ref';p.innerHTML='<b>Reference:</b> '+r;app.appendChild(p)}
 function fieldHTML(f){const help=f.help?`<small class="help">${f.help}</small>`:'';
-if(f.t==='chk')return `<label class="chk"><input type="checkbox" data-id="${f.id}" value="${f.p}"><span>${f.l} <em>(+${f.p})</em></span></label>`;
-if(f.t==='sel')return `<label class="fld"><span class="lb">${f.l}</span><select data-id="${f.id}">${f.o.map(o=>`<option value="${o[1]}">${o[0]}</option>`).join('')}</select>${help}</label>`;
-return `<label class="fld"><span class="lb">${f.l}${f.unit?` <em>(${f.unit})</em>`:''}</span><input type="number" inputmode="decimal" step="any" data-id="${f.id}" min="${f.min}" max="${f.max}">${help}</label>`}
+ if(f.t==='chk')return `<label class="chk"><input type="checkbox" data-id="${f.id}" value="${f.p}"><span>${f.l} <em>(+${f.p})</em></span></label>`;
+ if(f.t==='sel')return `<label class="fld"><span class="lb">${f.l}</span><select data-id="${f.id}">${f.o.map(o=>`<option value="${o[1]}">${o[0]}</option>`).join('')}</select>${help}</label>`;
+ return `<label class="fld"><span class="lb">${f.l}${f.unit?` <em>(${f.unit})</em>`:''}</span><input type="number" inputmode="decimal" step="any" data-id="${f.id}" min="${f.min}" max="${f.max}">${help}</label>`}
 function readVals(form){const v={};form.querySelectorAll('[data-id]').forEach(e=>{v[e.dataset.id]=e.type==='checkbox'?(e.checked?+e.value:0):e.value});return v}
-function renderRes(out,r){if(!r){out.innerHTML='<span class="muted">Enter all required values within plausible ranges.</span>';return}
-let h=`<div class="score">${r.score}</div><div class="cat">${r.cat}</div>`;if(r.text)h+=`<p>${r.text}</p>`;if(r.detail)h+=`<p class="detail">${r.detail}</p>`;
-if(r.table)h+=`<div class="tw"><table><tr>${r.table.head.map(x=>`<th>${x}</th>`).join('')}</tr>${r.table.rows.map((row,i)=>`<tr${i===r.table.hi?' class="hi"':''}>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
-out.innerHTML=h}
+function tableHTML(t){return `<div class="tw"><table><tr>${t.head.map(x=>`<th>${x}</th>`).join('')}</tr>${t.rows.map((row,i)=>`<tr${i===t.hi?' class="hi"':''}>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`}
+const EMPTY='<div class="rh">Result</div><span class="muted">Enter all required values within plausible ranges.</span>';
+function renderRes(out,r){if(!r){out.innerHTML=EMPTY;return}
+ let h=`<div class="rh">Result</div><div class="score">${r.score}</div><div class="cat">${r.cat}</div>`;if(r.text)h+=`<p>${r.text}</p>`;if(r.table)h+=tableHTML(r.table);if(r.detail)h+=`<p class="detail">${r.detail}</p>`;out.innerHTML=h}
+function layout(){const g=document.createElement('div');g.className='grid';const f=document.createElement('form');const o=document.createElement('aside');o.className='res';o.setAttribute('aria-live','polite');g.appendChild(f);g.appendChild(o);app.appendChild(g);f.addEventListener('submit',e=>e.preventDefault());return[f,o]}
 function show(id){cur=id;buildMenu();const c=C.find(x=>x.id===id);app.innerHTML=`<h2>${c.name}</h2><p class="purpose">${c.purpose||''}</p>`;
-if(c.rows){const t=document.createElement('div');t.className='tw';t.innerHTML='<table><tr><th>Class / stage</th><th>Description</th></tr>'+c.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')+'</table>';app.appendChild(t);refNote(c.ref);return}
-if(c.custom){CUSTOM[c.custom](c);refNote(c.ref);return}
-const form=document.createElement('form');form.innerHTML=c.fields.map(fieldHTML).join('')+'<button type="reset" class="btn">Reset</button>';
-const out=document.createElement('div');out.className='res';out.setAttribute('aria-live','polite');
-const calc=()=>renderRes(out,c.calc(readVals(form)));form.addEventListener('input',calc);form.addEventListener('change',calc);form.addEventListener('reset',()=>setTimeout(calc,0));form.addEventListener('submit',e=>e.preventDefault());
-app.appendChild(form);app.appendChild(out);refNote(c.ref);calc()}
-function form(html){const f=document.createElement('form');f.innerHTML=html;f.addEventListener('submit',e=>e.preventDefault());app.appendChild(f);const o=document.createElement('div');o.className='res';o.setAttribute('aria-live','polite');app.appendChild(o);return[f,o]}
+ if(c.rows){const t=document.createElement('div');t.className='tw';t.innerHTML='<table><tr><th>Item</th><th>Description</th></tr>'+c.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')+'</table>';app.appendChild(t);refNote(c.ref);return}
+ if(c.custom){CUSTOM[c.custom]();refNote(c.ref);return}
+ const[form,out]=layout();form.innerHTML=c.fields.map(fieldHTML).join('')+'<div class="acts"><button type="reset" class="btn">Reset</button><button type="button" class="btn pr">Print</button></div>';
+ const calc=()=>renderRes(out,c.calc(readVals(form)));form.addEventListener('input',calc);form.addEventListener('change',calc);form.addEventListener('reset',()=>setTimeout(calc,0));
+ form.querySelector('.pr').addEventListener('click',()=>window.print());refNote(c.ref);calc()}
 const N=(f,id)=>{const e=f.querySelector(`[data-id="${id}"]`);return e&&e.value!==''?+e.value:NaN};const Vv=(f,id)=>f.querySelector(`[data-id="${id}"]`).value;
 const sexSel=id=>fieldHTML(sel(id,'Sex (used in the equation)',[['Female','F'],['Male','M']]));
 const unitSel=id=>fieldHTML(sel(id,'Creatinine unit',[['mg/dL','mg'],['µmol/L','um']]));
+function wire(f,calc){f.addEventListener('input',calc);f.addEventListener('change',calc);calc()}
 const CUSTOM={
-renal(){const[f,o]=form(fieldHTML(num('age','Age','years',18,110))+sexSel('sex')+fieldHTML(num('cr','Serum creatinine','',0.1,2000))+unitSel('u')+fieldHTML(num('wt','Weight (for Cockcroft-Gault, optional)','kg',20,300))+fieldHTML(num('acr','Urine albumin-to-creatinine ratio, ACR (optional)','mg/g',0,20000,'mg/mmol × 8.84 = mg/g')));
-const calc=()=>{const a=N(f,'age'),sx=Vv(f,'sex');let cr=N(f,'cr');if(Vv(f,'u')==='um')cr/=88.4;
-if(!(a>=18&&a<=110&&cr>=0.1&&cr<=25)){o.innerHTML='<span class="muted">Enter age (18–110 years) and a valid serum creatinine.</span>';return}
-const e=ckdepi(a,sx,cr),G=gStage(e);let h=`<div class="score">${r1(e)} mL/min/1.73 m²</div><div class="cat">CKD-EPI 2021 eGFR · KDIGO ${G} – ${gDesc[G]}</div>`;
-const w=N(f,'wt');if(w>=20&&w<=300)h+=`<p><b>Cockcroft-Gault creatinine clearance: ${r0((140-a)*w*(sx==='F'?0.85:1)/(72*cr))} mL/min</b> (actual body weight; not normalised to body surface area – use for drug dosing per product labelling).</p>`;
-const acr=N(f,'acr');if(acr>=0){const A=acr<30?'A1':acr<=300?'A2':'A3';const gi=['G1','G2','G3a','G3b','G4','G5'].indexOf(G),ai=['A1','A2','A3'].indexOf(A);
-h+=`<p><b>KDIGO category ${G}${A}</b> (${A}: ${['normal to mildly increased, <30 mg/g','moderately increased, 30–300 mg/g','severely increased, >300 mg/g'][ai]}) → <b>${KDIGO[gi][ai]} risk</b> of CKD progression and adverse outcomes.</p>`}
-h+=`<p class="detail"><b>Interpretation:</b> CKD (chronic kidney disease) requires eGFR <60 and/or markers of kidney damage (e.g., ACR ≥30 mg/g) persisting for >3 months. G1–G2 without albuminuria or other damage markers is not CKD. eGFR is invalid when creatinine is not at steady state (acute kidney injury), and less accurate at extremes of muscle mass, in amputees, vegetarians and sarcopenia – consider cystatin C. The CKD-EPI 2021 equation does not use race.</p>
-<div class="tw"><table><tr><th>KDIGO</th><th>A1 (<30)</th><th>A2 (30–300)</th><th>A3 (>300)</th></tr>${['G1 ≥90','G2 60–89','G3a 45–59','G3b 30–44','G4 15–29','G5 <15'].map((g,i)=>`<tr${i===['G1','G2','G3a','G3b','G4','G5'].indexOf(G)?' class="hi"':''}><td>${g}</td>${KDIGO[i].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;o.innerHTML=h};
-f.addEventListener('input',calc);f.addEventListener('change',calc);calc()},
-prevent(){const yn=(id,l)=>fieldHTML(sel(id,l,[['No',0],['Yes',1]]));
-const[f,o]=form(fieldHTML(num('age','Age','years (30–79)',30,79))+sexSel('sex')+fieldHTML(num('tc','Total cholesterol','mg/dL (130–320)',130,320,'mmol/L × 38.67 = mg/dL'))+fieldHTML(num('hdl','HDL (high-density lipoprotein) cholesterol','mg/dL (20–100)',20,100))+fieldHTML(num('sbp','Systolic blood pressure','mmHg (90–200)',90,200))+yn('dm','Diabetes mellitus')+yn('sm','Current smoking (any cigarette in the last 30 days)')+yn('bp','On antihypertensive medication')+yn('st','On statin (lipid-lowering) therapy')+
-'<fieldset><legend>Embedded eGFR (CKD-EPI 2021, uses age and sex above)</legend>'+fieldHTML(sel('mode','eGFR source',[['Calculate from serum creatinine','auto'],['Enter a known eGFR','man']]))+fieldHTML(num('cr','Serum creatinine','',0.1,2000))+unitSel('u')+fieldHTML(num('eg','Known eGFR (manual mode)','mL/min/1.73 m²',15,140))+'</fieldset>');
-const calc=()=>{const a=N(f,'age'),sx=Vv(f,'sex');let e;
-if(Vv(f,'mode')==='auto'){let cr=N(f,'cr');if(Vv(f,'u')==='um')cr/=88.4;e=(cr>=0.1&&cr<=25&&a>=18)?ckdepi(a,sx,cr):NaN}else e=N(f,'eg');
-const tc=N(f,'tc'),hd=N(f,'hdl'),sb=N(f,'sbp');const eTxt=isFinite(e)?`Embedded eGFR: <b>${r1(e)} mL/min/1.73 m²</b> (${gStage(e)}). `:'';
-const bad=[];if(!(a>=30&&a<=79))bad.push('age 30–79');if(!(tc>=130&&tc<=320))bad.push('total cholesterol 130–320 mg/dL');if(!(hd>=20&&hd<=100))bad.push('HDL 20–100 mg/dL');if(tc<=hd)bad.push('HDL must be below total cholesterol');if(!(sb>=90&&sb<=200))bad.push('SBP 90–200 mmHg');if(!(e>=15&&e<=140))bad.push('eGFR 15–140 (enter creatinine or known eGFR)');
-if(bad.length){o.innerHTML=`<span class="muted">${eTxt}Required / valid range: ${bad.join('; ')}.</span>`;return}
-const r=prevent10({age:a,sex:sx,tc,hdl:hd,sbp:sb,dm:+Vv(f,'dm'),sm:+Vv(f,'sm'),egfr:e,bptx:+Vv(f,'bp'),statin:+Vv(f,'st')});
-const k=r<5?0:r<7.5?1:r<20?2:3;
-o.innerHTML=`<div class="score">${r1(r)}%</div><div class="cat">10-year total CVD risk – ${['Low (<5%)','Borderline (5–7.4%)','Intermediate (7.5–19.9%)','High (≥20%)'][k]}</div><p>${eTxt}</p>
-<p class="detail"><b>Interpretation:</b> About ${Math.round(r)} in 100 people with these risk factors would develop CVD (heart attack, stroke or heart failure) in the next 10 years. Not for people with known CVD, eGFR <15 or age outside 30–79. PREVENT was derived in US cohorts and has not been calibrated in Indian/South Asian populations, where it may under-estimate risk. Optional predictors (UACR, HbA1c, social deprivation index) are not included in this base model.</p>`};
-f.addEventListener('input',calc);f.addEventListener('change',calc);calc()},
-gold(){const[f,o]=form(fieldHTML(num('ratio','Post-bronchodilator FEV₁/FVC ratio','e.g. 0.62',0.1,1.5,'FEV₁: forced expiratory volume in 1 s; FVC: forced vital capacity'))+fieldHTML(num('fev','FEV₁ % predicted','%',5,200))+
-fieldHTML(sel('mmrc','mMRC (modified Medical Research Council) dyspnoea grade',[['Not assessed',-1],['0 – breathless only with strenuous exercise',0],['1 – breathless hurrying on level or walking up a slight hill',1],['2 – walks slower than peers or stops for breath at own pace',2],['3 – stops for breath after ~100 m or a few minutes',3],['4 – too breathless to leave the house / breathless dressing',4]]))+
-fieldHTML(num('cat','CAT (COPD Assessment Test) score – optional','0–40',0,40))+fieldHTML(num('mod','Moderate exacerbations in the past year (needing steroids/antibiotics, not hospitalised)','number',0,50))+fieldHTML(num('hosp','Exacerbations leading to hospital admission in the past year','number',0,50)));
-const calc=()=>{const ratio=N(f,'ratio'),fev=N(f,'fev'),mm=+Vv(f,'mmrc'),cat=N(f,'cat'),mod=N(f,'mod'),hosp=N(f,'hosp');
-if(!(ratio>=0.1&&ratio<=1.5)||!(fev>=5&&fev<=200)){o.innerHTML='<span class="muted">Enter FEV₁/FVC as a ratio (e.g., 0.62) and FEV₁ % predicted.</span>';return}
-if(ratio>=0.7){o.innerHTML='<div class="cat">FEV₁/FVC ≥ 0.70 – persistent airflow obstruction not confirmed by GOLD criteria.</div><p class="detail">Consider PRISm (preserved ratio impaired spirometry) if FEV₁ <80% with normal ratio, or alternative diagnoses.</p>';return}
-const g=fev>=80?1:fev>=50?2:fev>=30?3:4;let grp='',why='';
-const exOK=mod>=0&&hosp>=0,symOK=mm>=0||(cat>=0&&cat<=40);
-if(exOK&&(mod>=2||hosp>=1)){grp='E';why='≥2 moderate exacerbations or ≥1 hospitalisation in the past year'}
-else if(exOK&&symOK){const sym=(cat>=10)||mm>=2;grp=sym?'B':'A';why=(sym?'more symptoms (mMRC ≥2 or CAT ≥10)':'fewer symptoms (mMRC 0–1 and CAT <10)')+', 0–1 moderate exacerbations without hospitalisation'}
-const therapy={A:'A bronchodilator (long-acting preferred: LABA or LAMA).',B:'LABA + LAMA (long-acting β₂-agonist + long-acting muscarinic antagonist) combination.',E:'LABA + LAMA; consider LABA + LAMA + ICS (inhaled corticosteroid) if blood eosinophils ≥300 cells/µL. Avoid LABA + ICS without LAMA.'};
-o.innerHTML=`<div class="score">GOLD ${g}${grp?' · Group '+grp:''}</div><div class="cat">Spirometric severity: ${['Mild (FEV₁ ≥80%)','Moderate (50–79%)','Severe (30–49%)','Very severe (<30%)'][g-1]}</div>
-${grp?`<p><b>Group ${grp}</b>: ${why}.<br><b>Initial pharmacological treatment (GOLD):</b> ${therapy[grp]}</p>`:'<p class="muted">Enter exacerbation history and mMRC or CAT to assign group A/B/E.</p>'}
-<p class="detail"><b>Interpretation:</b> Spirometric grade (1–4) describes airflow limitation; the A/B/E group combines symptoms and exacerbation history and drives initial therapy. If mMRC and CAT disagree, the CAT (more comprehensive) is generally preferred. Also offer smoking cessation, vaccination, pulmonary rehabilitation (groups B and E) and inhaler-technique review.</p>
-<div class="tw"><table><tr><th></th><th>0–1 moderate exacerbation, no hospitalisation</th><th>≥2 moderate or ≥1 hospitalisation</th></tr><tr${grp==='A'?' class="hi"':''}><td>mMRC 0–1, CAT <10</td><td>A</td><td rowspan="2"${grp==='E'?' class="hi"':''}>E</td></tr><tr${grp==='B'?' class="hi"':''}><td>mMRC ≥2, CAT ≥10</td><td>B</td></tr></table></div>`};
-f.addEventListener('input',calc);f.addEventListener('change',calc);calc()}};
+renal(){const[f,o]=layout();f.innerHTML=fieldHTML(num('age','Age','years',18,110))+sexSel('sex')+fieldHTML(num('cr','Serum creatinine','',0.1,2000))+unitSel('u')+fieldHTML(num('wt','Weight (for Cockcroft-Gault, optional)','kg',20,300))+fieldHTML(num('acr','Urine albumin-to-creatinine ratio, ACR (optional)','mg/g',0,20000,'mg/mmol × 8.84 = mg/g'));
+ wire(f,()=>{const a=N(f,'age'),sx=Vv(f,'sex');let cr=N(f,'cr');if(Vv(f,'u')==='um')cr/=88.4;
+  if(!(a>=18&&a<=110&&cr>=0.1&&cr<=25)){o.innerHTML='<div class="rh">Result</div><span class="muted">Enter age (18–110 years) and a valid serum creatinine.</span>';return}
+  const e=ckdepi(a,sx,cr),G=gStage(e);let h=`<div class="rh">Result</div><div class="score">${r1(e)} mL/min/1.73 m²</div><div class="cat">CKD-EPI 2021 eGFR · KDIGO ${G} – ${gDesc[G]}</div>`;
+  const w=N(f,'wt');if(w>=20&&w<=300)h+=`<p><b>Cockcroft-Gault creatinine clearance: ${r0((140-a)*w*(sx==='F'?0.85:1)/(72*cr))} mL/min</b> (actual body weight; not normalised to body surface area – use for drug dosing per product labelling).</p>`;
+  const acr=N(f,'acr');if(acr>=0){const A=acr<30?'A1':acr<=300?'A2':'A3';const gi=['G1','G2','G3a','G3b','G4','G5'].indexOf(G),ai=['A1','A2','A3'].indexOf(A);
+   h+=`<p><b>KDIGO category ${G}${A}</b> (${A}: ${['normal to mildly increased, <30 mg/g','moderately increased, 30–300 mg/g','severely increased, >300 mg/g'][ai]}) → <b>${KDIGO[gi][ai]} risk</b> of CKD progression and adverse outcomes.</p>`}
+  h+=`<div class="tw"><table><tr><th>KDIGO</th><th>A1 (<30)</th><th>A2 (30–300)</th><th>A3 (>300)</th></tr>${['G1 ≥90','G2 60–89','G3a 45–59','G3b 30–44','G4 15–29','G5 <15'].map((g,i)=>`<tr${i===['G1','G2','G3a','G3b','G4','G5'].indexOf(G)?' class="hi"':''}><td>${g}</td>${KDIGO[i].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>
+  <p class="detail"><b>Interpretation:</b> CKD (chronic kidney disease) requires eGFR <60 and/or markers of kidney damage (e.g., ACR ≥30 mg/g) persisting for >3 months. G1–G2 without albuminuria or other damage markers is not CKD. eGFR is invalid when creatinine is not at steady state (acute kidney injury), and less accurate at extremes of muscle mass, in amputees, vegetarians and sarcopenia – consider cystatin C. The CKD-EPI 2021 equation does not use race.</p>`;o.innerHTML=h})},
+prevent(){const yn=(id,l)=>fieldHTML(sel(id,l,[['No',0],['Yes',1]]));const[f,o]=layout();
+ f.innerHTML=fieldHTML(num('age','Age','years (30–79)',30,79))+sexSel('sex')+fieldHTML(num('tc','Total cholesterol','mg/dL (130–320)',130,320,'mmol/L × 38.67 = mg/dL'))+fieldHTML(num('hdl','HDL (high-density lipoprotein) cholesterol','mg/dL (20–100)',20,100))+fieldHTML(num('sbp','Systolic blood pressure','mmHg (90–200)',90,200))+yn('dm','Diabetes mellitus')+yn('sm','Current smoking (any cigarette in the last 30 days)')+yn('bp','On antihypertensive medication')+yn('st','On statin (lipid-lowering) therapy')+
+ '<fieldset><legend>Embedded eGFR (CKD-EPI 2021, uses age and sex above)</legend>'+fieldHTML(sel('mode','eGFR source',[['Calculate from serum creatinine','auto'],['Enter a known eGFR','man']]))+fieldHTML(num('cr','Serum creatinine','',0.1,2000))+unitSel('u')+fieldHTML(num('eg','Known eGFR (manual mode)','mL/min/1.73 m²',15,140))+'</fieldset>';
+ wire(f,()=>{const a=N(f,'age'),sx=Vv(f,'sex');let e;
+  if(Vv(f,'mode')==='auto'){let cr=N(f,'cr');if(Vv(f,'u')==='um')cr/=88.4;e=(cr>=0.1&&cr<=25&&a>=18)?ckdepi(a,sx,cr):NaN}else e=N(f,'eg');
+  const tc=N(f,'tc'),hd=N(f,'hdl'),sb=N(f,'sbp');const eTxt=isFinite(e)?`Embedded eGFR: <b>${r1(e)} mL/min/1.73 m²</b> (${gStage(e)}). `:'';
+  const bad=[];if(!(a>=30&&a<=79))bad.push('age 30–79');if(!(tc>=130&&tc<=320))bad.push('total cholesterol 130–320 mg/dL');if(!(hd>=20&&hd<=100))bad.push('HDL 20–100 mg/dL');if(tc<=hd)bad.push('HDL must be below total cholesterol');if(!(sb>=90&&sb<=200))bad.push('SBP 90–200 mmHg');if(!(e>=15&&e<=140))bad.push('eGFR 15–140 (enter creatinine or known eGFR)');
+  if(bad.length){o.innerHTML=`<div class="rh">Result</div><span class="muted">${eTxt}Required / valid range: ${bad.join('; ')}.</span>`;return}
+  const r=prevent10({age:a,sex:sx,tc,hdl:hd,sbp:sb,dm:+Vv(f,'dm'),sm:+Vv(f,'sm'),egfr:e,bptx:+Vv(f,'bp'),statin:+Vv(f,'st')});const k=r<5?0:r<7.5?1:r<20?2:3;
+  o.innerHTML=`<div class="rh">Result</div><div class="score">${r1(r)}%</div><div class="cat">10-year total CVD risk – ${['Low (<5%)','Borderline (5–7.4%)','Intermediate (7.5–19.9%)','High (≥20%)'][k]}</div><p>${eTxt}</p>
+  <p class="detail"><b>Interpretation:</b> About ${Math.round(r)} in 100 people with these risk factors would develop CVD (heart attack, stroke or heart failure) in the next 10 years. Not for people with known CVD, eGFR <15 or age outside 30–79. PREVENT was derived in US cohorts and has not been calibrated in Indian/South Asian populations, where it may under-estimate risk. Optional predictors (UACR, HbA1c, social deprivation index) are not included in this base model.</p>`})},
+gold(){const[f,o]=layout();f.innerHTML=fieldHTML(num('ratio','Post-bronchodilator FEV₁/FVC ratio','e.g. 0.62',0.1,1.5,'FEV₁: forced expiratory volume in 1 s; FVC: forced vital capacity'))+fieldHTML(num('fev','FEV₁ % predicted','%',5,200))+
+ fieldHTML(sel('mmrc','mMRC (modified Medical Research Council) dyspnoea grade',[['Not assessed',-1],['0 – breathless only with strenuous exercise',0],['1 – breathless hurrying on level or walking up a slight hill',1],['2 – walks slower than peers or stops for breath at own pace',2],['3 – stops for breath after ~100 m or a few minutes',3],['4 – too breathless to leave the house / breathless dressing',4]]))+
+ fieldHTML(num('cat','CAT (COPD Assessment Test) score – optional','0–40',0,40))+fieldHTML(num('mod','Moderate exacerbations in the past year (needing steroids/antibiotics, not hospitalised)','number',0,50))+fieldHTML(num('hosp','Exacerbations leading to hospital admission in the past year','number',0,50));
+ wire(f,()=>{const ratio=N(f,'ratio'),fev=N(f,'fev'),mm=+Vv(f,'mmrc'),cat=N(f,'cat'),mod=N(f,'mod'),hosp=N(f,'hosp');
+  if(!(ratio>=0.1&&ratio<=1.5)||!(fev>=5&&fev<=200)){o.innerHTML='<div class="rh">Result</div><span class="muted">Enter FEV₁/FVC as a ratio (e.g., 0.62) and FEV₁ % predicted.</span>';return}
+  if(ratio>=0.7){o.innerHTML='<div class="rh">Result</div><div class="cat">FEV₁/FVC ≥ 0.70 – persistent airflow obstruction not confirmed by GOLD criteria.</div><p class="detail">Consider PRISm (preserved ratio impaired spirometry) if FEV₁ <80% with normal ratio, or alternative diagnoses.</p>';return}
+  const g=fev>=80?1:fev>=50?2:fev>=30?3:4;let grp='',why='';const exOK=mod>=0&&hosp>=0,symOK=mm>=0||(cat>=0&&cat<=40);
+  if(exOK&&(mod>=2||hosp>=1)){grp='E';why='≥2 moderate exacerbations or ≥1 hospitalisation in the past year'}
+  else if(exOK&&symOK){const sym=(cat>=10)||mm>=2;grp=sym?'B':'A';why=(sym?'more symptoms (mMRC ≥2 or CAT ≥10)':'fewer symptoms (mMRC 0–1 and CAT <10)')+', 0–1 moderate exacerbations without hospitalisation'}
+  const therapy={A:'A bronchodilator (long-acting preferred: LABA or LAMA).',B:'LABA + LAMA (long-acting β₂-agonist + long-acting muscarinic antagonist) combination.',E:'LABA + LAMA; consider LABA + LAMA + ICS (inhaled corticosteroid) if blood eosinophils ≥300 cells/µL. Avoid LABA + ICS without LAMA.'};
+  o.innerHTML=`<div class="rh">Result</div><div class="score">GOLD ${g}${grp?' · Group '+grp:''}</div><div class="cat">Spirometric severity: ${['Mild (FEV₁ ≥80%)','Moderate (50–79%)','Severe (30–49%)','Very severe (<30%)'][g-1]}</div>
+  ${grp?`<p><b>Group ${grp}</b>: ${why}.<br><b>Initial pharmacological treatment (GOLD):</b> ${therapy[grp]}</p>`:'<p class="muted">Enter exacerbation history and mMRC or CAT to assign group A/B/E.</p>'}
+  <div class="tw"><table><tr><th></th><th>0–1 moderate exacerbation, no hospitalisation</th><th>≥2 moderate or ≥1 hospitalisation</th></tr><tr${grp==='A'?' class="hi"':''}><td>mMRC 0–1, CAT <10</td><td>A</td><td rowspan="2"${grp==='E'?' class="hi"':''}>E</td></tr><tr${grp==='B'?' class="hi"':''}><td>mMRC ≥2, CAT ≥10</td><td>B</td></tr></table></div>
+  <p class="detail"><b>Interpretation:</b> Spirometric grade (1–4) describes airflow limitation; the A/B/E group combines symptoms and exacerbation history and drives initial therapy. If mMRC and CAT disagree, the CAT (more comprehensive) is generally preferred. Also offer smoking cessation, vaccination, pulmonary rehabilitation (groups B and E) and inhaler-technique review.</p>`})}};
 buildMenu();show('rcri');
 $('tog').addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');$('tog').setAttribute('aria-expanded',String(o));if(o)$('q').focus()});
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.body.classList.add('menu-open');$('q').focus()}});
 })();
 </script></body></html>
